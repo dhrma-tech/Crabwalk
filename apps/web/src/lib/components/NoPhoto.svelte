@@ -26,7 +26,7 @@
 
 <script lang="ts">
 	// No stock photos (CLAUDE.md §2): a designed postcard for the listing's category in the Konkan palette.
-	// `label` adds a small postmark stamp (kept for the existing call sites; `'lg'` = from lg up only).
+	// `label` adds a small postmark stamp on full-size art (`'lg'`, used by small row thumbnails, shows none).
 	let {
 		category,
 		kind,
@@ -190,9 +190,7 @@
 			/>
 		{/if}
 	</svg>
-	{#if label}<span class={['stamp', label === 'lg' && 'max-lg:hidden']} aria-hidden="true"
-			><span>Konkan</span></span
-		>{/if}
+	{#if label === true}<span class="stamp" aria-hidden="true"><span>Konkan</span></span>{/if}
 </div>
 
 <style>

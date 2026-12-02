@@ -93,7 +93,7 @@ test('generate: no stop outside hours or tide cut-off; meals, stay, budget, Maps
 
 	const day1 = owner.getByTestId('plan-day').first();
 	const stops = day1.getByTestId('plan-stop');
-	await expect(stops.first()).toBeVisible();
+	await expect(stops.first()).toBeVisible({ timeout: 20_000 }); // generation is server work; slow under a full run
 	const rows = await stops.evaluateAll((els) =>
 		els.map((e) => ({
 			kind: e.getAttribute('data-kind'),

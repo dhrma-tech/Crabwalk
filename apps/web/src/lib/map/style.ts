@@ -17,10 +17,11 @@ const parks = (c: string) => ({
 // Report 2 §10. Minor roads (not in the table) sit between land and major roads.
 const flavors: Record<MapTheme, Partial<Flavor>> = {
 	light: {
-		background: '#F3F0E8',
-		earth: '#F3F0E8',
-		water: '#CFE6E3',
-		...parks('#E2EAD6'),
+		// Redesign §4.5: warm sand land, Arabian-Sea teal water, coconut-green parks.
+		background: '#F6EBD8',
+		earth: '#F6EBD8',
+		water: '#A9D8D6',
+		...parks('#D7E8C4'),
 		highway: '#FFFFFF',
 		major: '#FFFFFF',
 		link: '#FFFFFF',
@@ -167,7 +168,7 @@ function sourceLayers(source: string, i: number, flavor: Flavor, lang: string, t
 export function mapColors(theme: MapTheme) {
 	const light = theme === 'light';
 	return {
-		land: light ? '#F3F0E8' : '#12161A',
+		land: light ? '#F6EBD8' : '#12161A',
 		place: light ? '#B4462B' : '#F2936F',
 		placeGlyph: light ? '#FFFFFF' : '#2A1007',
 		stay: light ? '#0F6B66' : '#5CC4BB',
@@ -180,7 +181,7 @@ export function mapColors(theme: MapTheme) {
 		clusterText: light ? '#FFFFFF' : '#16130F',
 		utility: light ? '#FFFFFF' : '#171B1F',
 		utilityGlyph: light ? '#4A4F57' : '#B9BCC2',
-		utilityRing: light ? '#8F887B' : '#6B7380',
+		utilityRing: light ? '#857A6B' : '#6B7380',
 		route: light ? '#0F6B66' : '#5CC4BB',
 		routeCasing: light ? '#FFFFFF' : '#0F1215',
 		label: light ? '#3A3F45' : '#C9CCD1',

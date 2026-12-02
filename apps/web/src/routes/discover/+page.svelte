@@ -227,7 +227,11 @@
 			<!-- Places → Stays → Food straight after Explore (user, 2026-11-11), each row its own card style:
 			     tall photo tiles · listing cards with price · compact thumbnail cards. -->
 			{#if full(data.placeRow.length)}
-				<section aria-labelledby="places-title" class="flex scroll-scope flex-col gap-3">
+				<section
+					aria-labelledby="places-title"
+					class="flex scroll-scope flex-col gap-3"
+					data-reveal
+				>
 					<div class="flex items-baseline justify-between gap-4">
 						<h2 id="places-title" class="type-h2">{m.discover_places()}</h2>
 						{@render seeAll(resolve('/map'), m.discover_on_map())}
@@ -451,7 +455,7 @@
 				</section>
 			{/if}
 
-			<section aria-labelledby="near-title" class="flex flex-col gap-3">
+			<section aria-labelledby="near-title" class="flex flex-col gap-3" data-reveal>
 				<h2 id="near-title" class="type-h2">{m.discover_near_me()}</h2>
 				{#if near.length}
 					<Carousel label={m.discover_near_me()}>

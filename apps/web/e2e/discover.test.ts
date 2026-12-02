@@ -103,7 +103,10 @@ test('a category has its own heading, canonical and description', async ({ page 
 	await page.setViewportSize({ width: 1280, height: 900 });
 	await page.goto('/discover?category=fort');
 	await expect(page.getByRole('heading', { level: 1, name: 'Fort' })).toBeVisible();
-	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/\?category=fort$/);
+	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+		'href',
+		/\/discover\?category=fort$/
+	);
 	await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Fort on the/);
 });
 
@@ -158,7 +161,7 @@ test('monsoon mode: closures first with a badge; the toggle turns it off', async
 
 		await page.getByTestId('monsoon-toggle').click();
 		await expect(page.getByTestId('monsoon-toggle')).toHaveAttribute('aria-pressed', 'false');
-		await expect(page).toHaveURL(/\/\?category=beach$/);
+		await expect(page).toHaveURL(/\/discover\?category=beach$/);
 		await expect(cards).toHaveCount(count); // reordered, never hidden
 		await expect(page.getByText('Closed in monsoon')).toHaveCount(0);
 	} finally {

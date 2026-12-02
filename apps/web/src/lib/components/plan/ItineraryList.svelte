@@ -36,23 +36,28 @@
 			<!-- eslint-disable svelte/no-navigation-without-resolve -- href built server-side from a known route + slug -->
 			<a
 				href={it.href}
-				class="flex h-full flex-col gap-3 rounded-lg bg-surface p-4 text-text no-underline shadow-e1 transition-shadow duration-300 ease-brand hover:shadow-e2"
+				class="print-card flex h-full flex-col gap-3 overflow-hidden rounded-[22px] bg-surface p-4 text-text no-underline transition-transform duration-(--dur-state) ease-(--ease-spring) motion-safe:hover:-translate-y-1 motion-safe:hover:-rotate-[0.6deg]"
 			>
-				{#if it.perDay?.some((n) => n)}
-					<div class="flex items-center gap-3" aria-hidden="true">
-						{#each it.perDay as n, d (d)}
-							{#if n}
-								<span class="flex flex-1 items-center">
-									{#each { length: n }, i (i)}
-										{#if i}<span class="h-0.5 flex-1 bg-lagoon-100"></span>{/if}
-										<span class="size-2.5 shrink-0 rounded-full border-2 border-lagoon bg-surface"
-										></span>
-									{/each}
-								</span>
-							{/if}
-						{/each}
-					</div>
-				{/if}
+				<!-- Redesign §4.5: a route postcard, the coast as a dotted line with a postmark per stop. -->
+				<div class="-mx-4 -mt-4 bg-linear-to-b from-alphonso-50 to-lagoon-50 px-4 pt-4 pb-3">
+					{#if it.perDay?.some((n) => n)}
+						<div class="flex items-center gap-3" aria-hidden="true">
+							{#each it.perDay as n, d (d)}
+								{#if n}
+									<span class="flex flex-1 items-center">
+										{#each { length: n }, i (i)}
+											{#if i}<span class="h-0 flex-1 border-t-2 border-dotted border-laterite"
+												></span>{/if}
+											<span
+												class="size-3.5 shrink-0 rounded-full border-2 border-laterite bg-surface shadow-[0_0_0_2px_var(--alphonso-50)]"
+											></span>
+										{/each}
+									</span>
+								{/if}
+							{/each}
+						</div>
+					{/if}
+				</div>
 				<span class="type-h3">{it.title}</span>
 				<span class="type-small text-text-2">
 					{[
