@@ -108,7 +108,7 @@
 	<Edge kind="scallop" color="#ffffff" height={30} />
 	<div
 		class={['wall j-lazy', paused && 'paused']}
-		style:--j-lazy-h="440px"
+		style:--j-lazy-h="320px"
 		role="img"
 		aria-label={tr(VERDICT.wall)}
 	>
@@ -217,12 +217,12 @@
 		position: relative;
 		z-index: 7;
 		background: var(--white);
-		padding: 56px 0 128px;
+		padding: 40px 0 80px;
 		overflow-x: clip;
 	}
 	.wall {
 		position: relative;
-		height: 440px;
+		height: 320px;
 		max-width: 1360px;
 		margin: 0 auto;
 		overflow: hidden;
@@ -282,7 +282,7 @@
 	.featured {
 		position: absolute;
 		right: 7%;
-		top: 180px;
+		top: 96px;
 		z-index: 3;
 		transform: rotate(4deg);
 	}
@@ -384,7 +384,7 @@
 		color: var(--muted);
 	}
 	.gauge {
-		margin: 36px auto 0;
+		margin: 24px auto 0;
 		max-width: 640px;
 		padding: 28px;
 		border-radius: 28px;
@@ -472,7 +472,7 @@
 		border-radius: 3px;
 	}
 	.read {
-		margin-top: 32px;
+		margin-top: 20px;
 	}
 	@media (max-width: 720px) {
 		.featured {

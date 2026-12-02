@@ -9,7 +9,7 @@
 	import { tr, locale } from '../i18n.ts';
 	import { skyAt, istHours, GOLDEN, type Sky } from '../sky.ts';
 
-	// Hero, "Arriving at Ratnagiri" (design/IMPROVEMENT_PLAN.md §4.1): a station nameboard swings down, the name
+	// Hero, "Arriving at Ratnagiri" (design/IMPROVEMENT_PLAN.md §4.1; nameboard removed by the owner 2026-12-02): the name
 	// rises out of the sea, the coastal route draws with postmark stops and Crabby walks it to Pawas. Text is real
 	// HTML/SVG text and the headline is painted from the first frame (LCP). Reduced motion shows the final state.
 	let sky = $state<Sky>(skyAt(istHours()));
@@ -19,7 +19,7 @@
 	let scrolled = $state(false);
 	let crab = $state({ x: 0, y: 0, state: 'idle' as CrabbyState, on: false, v: false });
 
-	// Bilingual rule (§2.2): in Hindi and Marathi the Devanagari name is the headline and the Latin goes on the board.
+	// Bilingual rule (§2.2): in Hindi and Marathi the Devanagari name is the headline.
 	const loc = locale();
 	const deva = loc !== 'en';
 
@@ -186,10 +186,6 @@
 
 	<div class="copy j-wrap">
 		<p class="j-caps eyebrow">{tr(HERO.eyebrow)}</p>
-		<!-- the station nameboard: the other script of the name, on a yellow board that swings down -->
-		<p class={['board', deva && 'latin']} lang={deva ? 'en' : 'mr'}>
-			<span>{deva ? HERO.title.toLocaleUpperCase('en-IN') : HERO.deva}</span>
-		</p>
 		<h1
 			id="hero-title"
 			class={['j-display', 'title', deva && 'title-deva']}
@@ -406,50 +402,6 @@
 		letter-spacing: 0.32em;
 	}
 
-	/* Station nameboard (§4.1): yellow fill, ink border, an inner rule and two bolts. Hinged at the top. */
-	.board {
-		position: relative;
-		margin-top: 14px;
-		padding: 2px 30px 4px;
-		background: var(--station);
-		color: var(--ink);
-		border: 2px solid var(--ink);
-		border-radius: 4px;
-		box-shadow:
-			inset 0 0 0 3px var(--station),
-			inset 0 0 0 4.5px var(--ink),
-			var(--print-2);
-		font-family: var(--j-deva);
-		font-size: clamp(24px, 2.6vw, 34px);
-		line-height: 1.45;
-		transform-origin: 50% 0;
-	}
-	.board::before,
-	.board::after {
-		content: '';
-		position: absolute;
-		top: 50%;
-		width: 5px;
-		height: 5px;
-		margin-top: -2.5px;
-		border-radius: 50%;
-		background: var(--ink);
-	}
-	.board::before {
-		left: 9px;
-	}
-	.board::after {
-		right: 9px;
-	}
-	.board.latin {
-		padding: 9px 30px 8px;
-		font-family: var(--j-text);
-		font-weight: 600;
-		font-size: clamp(16px, 1.8vw, 22px);
-		line-height: 1.2;
-		letter-spacing: 0.16em;
-	}
-
 	.title {
 		margin-top: 6px;
 		font-size: clamp(72px, 15vw, 196px);
@@ -565,10 +517,6 @@
 			font-size: 11px;
 			letter-spacing: 0.18em;
 		}
-		.board {
-			margin-top: 12px;
-			padding-inline: 26px;
-		}
 		.route-h {
 			display: none;
 		}
@@ -590,9 +538,6 @@
 	@media (prefers-reduced-motion: no-preference) {
 		.eyebrow {
 			animation: slide-up 0.8s var(--j-ease-out) 0.05s both;
-		}
-		.board {
-			animation: flip 0.7s var(--j-spring) 0.15s both;
 		}
 		.ch {
 			animation: rise 1s var(--j-ease-out) calc(0.35s + var(--i) * 0.06s) both;
@@ -621,14 +566,6 @@
 	@keyframes slide-up {
 		from {
 			transform: translateY(12px);
-		}
-	}
-	@keyframes flip {
-		from {
-			transform: perspective(600px) rotateX(-92deg);
-		}
-		to {
-			transform: perspective(600px) rotateX(0);
 		}
 	}
 	@keyframes fade {

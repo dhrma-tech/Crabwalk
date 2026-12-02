@@ -15,11 +15,13 @@
 	let day = $state(0);
 	let typedAsk = $state(Infinity);
 	let thinking = $state(false);
-	let shown = $state(4);
+	// Owner 2026-12-02: shorter section, 3 stops per demo day.
+	const N = 3;
+	let shown = $state(N);
 	let armed = false;
 	let timers: ReturnType<typeof setTimeout>[] = [];
 	const ask = $derived(tr(PLANNER.ask));
-	const stops = $derived(DAYS[day].stops);
+	const stops = $derived(DAYS[day].stops.slice(0, N));
 	const path = $derived(
 		stops
 			.slice(0, shown)
@@ -38,7 +40,7 @@
 		if (reducedMotion.current) {
 			typedAsk = Infinity;
 			thinking = false;
-			shown = 4;
+			shown = N;
 			return;
 		}
 		shown = 0;
@@ -52,7 +54,7 @@
 		later(t, () => (thinking = true));
 		t += withAsk ? 1500 : 800;
 		later(t, () => (thinking = false));
-		for (let k = 1; k <= 4; k++) later(t + k * 520, () => (shown = k));
+		for (let k = 1; k <= N; k++) later(t + k * 520, () => (shown = k));
 	}
 	onMount(() => {
 		if (!reducedMotion.current) {
@@ -101,7 +103,7 @@
 						size={46}
 						state={thinking
 							? 'think'
-							: shown < 4 && typedAsk >= [...ask].length
+							: shown < N && typedAsk >= [...ask].length
 								? 'scuttle'
 								: 'idle'}
 						follow={false}
@@ -220,7 +222,7 @@
 		position: relative;
 		z-index: 6;
 		background: var(--coconut-wash);
-		padding: 104px 0;
+		padding: 64px 0;
 	}
 	.grid {
 		display: grid;
@@ -270,7 +272,7 @@
 	}
 	.chat {
 		position: relative;
-		padding: 28px;
+		padding: 22px;
 		border-radius: 32px;
 		background: var(--white);
 		border: 1.5px solid var(--navy);

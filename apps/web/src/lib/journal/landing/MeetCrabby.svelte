@@ -6,7 +6,6 @@
 	import { tr } from '../i18n.ts';
 	import { CRABBY } from '../content/landing.ts';
 	import Crabby, { type CrabbyState } from '#lib/components/Crabby.svelte';
-	import InkIcon from './InkIcon.svelte';
 	import Edge from './Edge.svelte';
 
 	// "Meet Crabby" (brief §7.6), the signature moment: Crabby scuttles in sideways from off screen, stops centre
@@ -115,18 +114,6 @@
 			</ul>
 		</div>
 
-		<div class="points">
-			{#each CRABBY.points as p, i (i)}
-				<article class="point">
-					<span class="ptile"><InkIcon name={p.icon} size={28} stroke={2.4} hover /></span>
-					<div>
-						<h3>{tr(p.title)}</h3>
-						<p>{tr(p.desc)}</p>
-					</div>
-				</article>
-			{/each}
-		</div>
-
 		<div class="ctas">
 			<a href={resolve('/crabby')} class="j-btn">{tr(CRABBY.chat)}</a>
 			<a href="#plan" class="j-btn paper">{tr(CRABBY.how)} <span aria-hidden="true">↓</span></a>
@@ -139,7 +126,7 @@
 		position: relative;
 		z-index: 5;
 		background: var(--mango-wash);
-		padding: 88px 0 112px;
+		padding: 56px 0 72px;
 		overflow-x: clip;
 	}
 	.head {
@@ -155,18 +142,18 @@
 		letter-spacing: 0.2em;
 	}
 	h2 {
-		margin-top: 18px;
-		font-size: clamp(44px, 6.4vw, 92px);
+		margin-top: 14px;
+		font-size: clamp(40px, 5.2vw, 72px);
 	}
 	.head .j-lead {
-		margin: 20px auto 0;
+		margin: 14px auto 0;
 		max-width: 540px;
 	}
 	.stage {
 		position: relative;
-		height: 480px;
+		height: 390px;
 		max-width: 1080px;
-		margin: 24px auto 0;
+		margin: 8px auto 0;
 	}
 	.crab {
 		position: absolute;
@@ -259,47 +246,8 @@
 	.ghost {
 		visibility: hidden;
 	}
-	.points {
-		margin-top: 32px;
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-		gap: 16px;
-	}
-	.point {
-		display: flex;
-		flex-direction: column;
-		gap: 16px;
-		padding: 26px;
-		border-radius: 24px;
-		background: var(--white);
-		border: 1.5px solid transparent;
-		transition: border-color 0.25s;
-	}
-	.point:hover {
-		border-color: var(--navy);
-	}
-	.ptile {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 52px;
-		height: 52px;
-		border-radius: 16px;
-		background: var(--beige);
-	}
-	.point h3 {
-		font-family: var(--j-display);
-		font-weight: 400;
-		font-size: 24px;
-		line-height: 1.15;
-	}
-	.point p {
-		margin-top: 8px;
-		font-size: 15px;
-		color: var(--muted);
-	}
 	.ctas {
-		margin-top: 40px;
+		margin-top: 20px;
 		display: flex;
 		justify-content: center;
 		gap: 12px;
