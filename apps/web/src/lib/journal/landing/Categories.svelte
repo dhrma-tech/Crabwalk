@@ -17,6 +17,20 @@
 	let py = $state(0);
 	let list = $state<HTMLElement>();
 	const cat = $derived(CATEGORIES.find((c) => c.key === hover));
+	// One Konkan colour per category (journal.css palette): the number, the hover wash and the photo ring.
+	const TINT: Record<CategoryKey, string> = {
+		beach: 'var(--sea)',
+		fort: 'var(--laterite)',
+		temple: 'var(--kokum)',
+		waterfall: 'var(--sea-deep)',
+		viewpoint: 'var(--muted)',
+		backwater: 'var(--coconut)',
+		cave: 'var(--stone)',
+		museum: 'var(--mango-deep)',
+		village: 'var(--laterite)',
+		market: 'var(--kokum)',
+		orchard: 'var(--coconut)'
+	};
 
 	function move(e: PointerEvent, key: CategoryKey) {
 		if (e.pointerType !== 'mouse' || !list) return;
@@ -53,6 +67,7 @@
 							onpointermove={(e) => move(e, c.key)}
 							onfocus={() => (hover = null)}
 							aria-label="{tr(c.name)}, {tr(c.line)}"
+							style:--tint={TINT[c.key]}
 						>
 							<span class="no">{String(i + 1).padStart(2, '0')}</span>
 							<span class="icon"
@@ -60,6 +75,15 @@
 							>
 							<span class="name">{tr(c.name)}</span>
 							<span class="line">{tr(c.line)}</span>
+							<img
+								class="thumb"
+								src="/categories/{c.key}.webp"
+								alt=""
+								width="72"
+								height="54"
+								loading="lazy"
+								decoding="async"
+							/>
 							<span class="arrow" aria-hidden="true">→</span>
 						</a>
 					</li>
@@ -74,7 +98,6 @@
 					<img
 						src="/categories/{cat.key}.webp"
 						alt=""
-						class="j-duotone"
 						width="220"
 						height="150"
 						loading="lazy"
@@ -140,7 +163,7 @@
 	}
 	.index a {
 		display: grid;
-		grid-template-columns: 36px 52px minmax(0, auto) minmax(0, 1fr) 24px;
+		grid-template-columns: 36px 52px minmax(0, auto) minmax(0, 1fr) 72px 24px;
 		align-items: center;
 		gap: 14px;
 		min-height: 84px;
@@ -152,8 +175,25 @@
 	}
 	.index a:hover,
 	.index a:focus-visible {
-		background: var(--beige);
+		background: color-mix(in srgb, var(--tint) 10%, var(--white));
 		padding-left: 14px;
+	}
+	.thumb {
+		width: 72px;
+		height: 54px;
+		object-fit: cover;
+		border-radius: 12px;
+		box-shadow:
+			0 0 0 2px var(--white),
+			0 0 0 3.5px var(--tint);
+		background: var(--sky);
+		transition:
+			transform 0.35s var(--j-spring),
+			rotate 0.35s var(--j-spring);
+	}
+	.index a:hover .thumb {
+		transform: scale(1.08);
+		rotate: -3deg;
 	}
 	.note {
 		display: flex;
@@ -167,14 +207,14 @@
 	.no {
 		font-family: var(--j-display);
 		font-size: 15px;
-		color: var(--muted);
+		color: var(--tint);
 	}
 	.icon {
 		display: inline-flex;
 		color: var(--navy);
 	}
 	.index a:hover .icon {
-		color: var(--laterite);
+		color: var(--tint);
 	}
 	.name {
 		font-family: var(--j-display);
@@ -238,8 +278,12 @@
 	}
 	@media (max-width: 520px) {
 		.index a {
-			grid-template-columns: 28px 44px minmax(0, 1fr) 20px;
+			grid-template-columns: 28px 44px minmax(0, 1fr) 56px 20px;
 			min-height: 72px;
+		}
+		.thumb {
+			width: 56px;
+			height: 44px;
 		}
 		.line {
 			display: none;

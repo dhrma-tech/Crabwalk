@@ -358,7 +358,7 @@
 		gap: 40px;
 		padding: 40px;
 		border-radius: 32px;
-		background: var(--navy);
+		background: linear-gradient(140deg, var(--sea-deep), var(--navy) 70%);
 		color: var(--beige);
 		overflow: hidden;
 	}

@@ -51,6 +51,20 @@ body:has(.journal) {
 	   text; navy on station is 5.8:1. */
 	--station: #f4b740;
 	--paper: #fbf8f5;
+	/* Konkan colours (owner, 2026-12-02: "more colour"). Text-safe on white (≥ 5:1): sea, sea-deep, kokum,
+	   coconut, mango-deep, stone. The -wash tints are section and card backgrounds only. */
+	--sea: #1b6f75;
+	--sea-deep: #134e57;
+	--kokum: #8e2f56;
+	--coconut: #4a7a2c;
+	--mango: #f4b740;
+	--mango-deep: #9a5d00;
+	--stone: #6b5e55;
+	--sand: #f6e7cc;
+	--sea-wash: #dcefee;
+	--mango-wash: #fdf0d2;
+	--kokum-wash: #f6e3ea;
+	--coconut-wash: #e6f0dc;
 	/* Print shadows (§2.3): hard offsets only; --lift is the one soft shadow, for things floating over art. */
 	--print-1: 2px 2px 0 var(--ink);
 	--print-2: 4px 4px 0 var(--ink);

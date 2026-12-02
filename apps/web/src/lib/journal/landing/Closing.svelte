@@ -106,7 +106,7 @@
 	.closing {
 		position: relative;
 		z-index: 8;
-		background: var(--navy);
+		background: linear-gradient(180deg, var(--navy) 0%, var(--navy) 35%, var(--sea-deep) 100%);
 		color: var(--beige);
 		padding: 72px 0 32px;
 		overflow-x: clip;

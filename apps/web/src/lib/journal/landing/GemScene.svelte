@@ -1,16 +1,16 @@
 <script lang="ts">
-	// Placeholder art for a gem card until real photos arrive (brief §7.4), in the field-journal style: flat riso
+	// Placeholder art for a gem card without a real photo yet (brief §7.4), in Konkan colours (2026-12-02): flat riso
 	// fills, navy ink, one laterite note. Layers shift by `--shift` (−1 … 1) for the card's own parallax.
 	let { scene, tone = 0 }: { scene: 'cove' | 'cliff' | 'falls' | 'village'; tone?: number } =
 		$props();
-	const SKY = ['#c8d9e6', '#a9c2d4', '#d5e2ec'];
+	const SKY = ['#bfe3ea', '#f9d9a8', '#cdeef0'];
 	const sky = $derived(SKY[tone % SKY.length]);
 </script>
 
 <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="scene">
 	<rect width="300" height="400" fill={sky} />
 	<g class="l0">
-		<circle cx={scene === 'falls' ? 76 : 218} cy="112" r="28" fill="#f5efeb" />
+		<circle cx={scene === 'falls' ? 76 : 218} cy="112" r="28" fill="#ffd66b" />
 		<circle
 			cx={scene === 'falls' ? 78 : 220}
 			cy="114"
@@ -29,11 +29,11 @@
 		<g class="l1">
 			<path
 				d="M-20 210 C40 180 100 196 160 178 S260 170 330 186 L330 400 L-20 400 Z"
-				fill="#8aa7b9"
+				fill="#6f9a5a"
 			/>
 		</g>
 		<g class="l2">
-			<rect x="-20" y="250" width="340" height="160" fill="#567c8d" />
+			<rect x="-20" y="250" width="340" height="160" fill="#2a8c8f" />
 			<path
 				d="M-20 270 q25 -6 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"
 				fill="none"
@@ -52,7 +52,7 @@
 		<g class="l3">
 			<path
 				d="M-20 400 L-20 318 C60 300 150 330 210 370 C240 390 250 400 250 400 Z"
-				fill="#efe2d6"
+				fill="#f3d9a6"
 			/>
 			<path d="M-20 318 C60 300 150 330 210 370" fill="none" stroke="#2f4156" stroke-width="2" />
 			<path d="M40 330 C38 300 44 270 56 244 L60 246 C50 272 46 300 48 330 Z" fill="#2f4156" />
@@ -65,11 +65,11 @@
 		<g class="l1">
 			<path
 				d="M-20 230 L40 212 L64 214 L64 196 L92 196 L92 206 L140 202 L330 226 L330 400 L-20 400 Z"
-				fill="#7f9db0"
+				fill="#5d8a4a"
 			/>
 		</g>
 		<g class="l2">
-			<rect x="-20" y="262" width="340" height="150" fill="#567c8d" />
+			<rect x="-20" y="262" width="340" height="150" fill="#2a8c8f" />
 			<path
 				d="M-20 282 q25 -6 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"
 				fill="none"
@@ -108,11 +108,11 @@
 		<g class="l1">
 			<path
 				d="M-20 170 C40 120 90 150 130 116 C170 84 230 120 330 96 L330 400 L-20 400 Z"
-				fill="#6f8fa3"
+				fill="#4f7a3e"
 			/>
 			<path
 				d="M120 140 C126 200 122 260 128 330 L156 330 C150 260 154 200 148 136 Z"
-				fill="#e4eef4"
+				fill="#fff3dc"
 			/>
 			<g stroke="#a9c2d4" stroke-width="2" stroke-linecap="round" class="fall">
 				<path d="M130 150 v40 M138 170 v50 M144 150 v30 M134 240 v40 M146 230 v50" />
@@ -121,9 +121,9 @@
 		<g class="l2">
 			<path
 				d="M-20 320 C60 300 110 336 140 330 S230 300 330 318 L330 400 L-20 400 Z"
-				fill="#567c8d"
+				fill="#2a8c8f"
 			/>
-			<ellipse cx="142" cy="330" rx="46" ry="10" fill="#e4eef4" opacity=".7" />
+			<ellipse cx="142" cy="330" rx="46" ry="10" fill="#fff3dc" opacity=".7" />
 		</g>
 		<g class="l3">
 			<path d="M-20 400 L-20 300 C20 290 50 310 70 340 C84 362 90 384 92 400 Z" fill="#2f4156" />
@@ -140,25 +140,25 @@
 		<g class="l1">
 			<path
 				d="M-20 200 C60 170 140 196 200 176 S280 172 330 184 L330 400 L-20 400 Z"
-				fill="#a9c2d4"
+				fill="#8fbf7a"
 			/>
 		</g>
 		<g class="l2">
-			<path d="M-20 270 L330 250 L330 400 L-20 400 Z" fill="#8aa7b9" />
+			<path d="M-20 270 L330 250 L330 400 L-20 400 Z" fill="#6f9a5a" />
 			<!-- Konkan houses: tiled roofs, red-earth walls -->
 			<g stroke="#2f4156" stroke-width="2" stroke-linejoin="round">
 				<path d="M60 262 L96 236 L132 262 Z" fill="#b5462b" />
 				<path d="M66 262 H126 V296 H66 Z" fill="#f5efeb" />
 				<path d="M90 296 V278 H102 V296" fill="none" />
 				<path d="M150 254 L178 234 L206 254 Z" fill="#9c4a33" />
-				<path d="M155 254 H201 V282 H155 Z" fill="#efe2d6" />
+				<path d="M155 254 H201 V282 H155 Z" fill="#f3d9a6" />
 			</g>
 			<path d="M84 250 h24 M166 246 h24" stroke="#2f4156" stroke-width="1.2" />
 		</g>
 		<g class="l3">
 			<path
 				d="M120 400 C140 360 170 330 220 300 L240 304 C200 332 178 362 166 400 Z"
-				fill="#c98b72"
+				fill="#d9785a"
 			/>
 			<path
 				d="M252 330 C248 290 254 250 268 214 L272 216 C260 252 256 290 258 330 Z"

@@ -4,7 +4,7 @@ import type { TalukaKey } from './talukas.ts';
 const t = (en: string, hi: string, mr: string): L => ({ en, hi, mr });
 
 // Categories (reference `catNames`): 11 ways into the coast. `photo` = the existing category photos (static/
-// categories, CREDITS.md), shown in duotone in the hover preview. `count` stays a placeholder until live data.
+// categories, CREDITS.md), shown in full colour on each row and in the hover preview. `tint` = the row's accent. `count` stays a placeholder until live data.
 export type CategoryKey =
 	| 'beach'
 	| 'fort'
@@ -85,7 +85,8 @@ export const CATEGORIES: { key: CategoryKey; name: L; line: L }[] = [
 ];
 
 // Hidden gems (reference `gemData`). The verdict split is the reference's illustrative sample (PLAN.md §5.2): only
-// the bar widths use it, every visible count stays [n]. `scene` picks the placeholder illustration.
+// the bar widths use it, every visible count stays [n]. `photo` is a real photo of that place (Wikimedia Commons,
+// credited under the card, static/gems/CREDITS.md); without one, `scene` picks the placeholder illustration.
 export type Gem = {
 	key: string;
 	name: L;
@@ -95,6 +96,7 @@ export type Gem = {
 	verdict: 'must' | 'worth';
 	split: [number, number, number, number];
 	scene: 'cove' | 'cliff' | 'falls' | 'village';
+	photo?: { src: string; credit: string };
 };
 
 const calm = t('Calm · typical', 'शांत · आम तौर पर', 'शांत · सहसा');
@@ -109,7 +111,8 @@ export const GEMS: Gem[] = [
 		crowd: calm,
 		verdict: 'must',
 		split: [46, 32, 16, 6],
-		scene: 'cove'
+		scene: 'cove',
+		photo: { src: '/gems/velneshwar.webp', credit: 'Udaykumar PR · CC BY 3.0' }
 	},
 	{
 		key: 'bhandarpule',
@@ -119,7 +122,8 @@ export const GEMS: Gem[] = [
 		crowd: empty,
 		verdict: 'worth',
 		split: [38, 40, 16, 6],
-		scene: 'cliff'
+		scene: 'cliff',
+		photo: { src: '/gems/bhandarpule.webp', credit: 'Sanjaybhagwat · CC BY-SA 4.0' }
 	},
 	{
 		key: 'marleshwar',
@@ -129,7 +133,8 @@ export const GEMS: Gem[] = [
 		crowd: calm,
 		verdict: 'must',
 		split: [52, 30, 12, 6],
-		scene: 'falls'
+		scene: 'falls',
+		photo: { src: '/gems/marleshwar.webp', credit: 'Pranav011 · CC BY-SA 3.0' }
 	},
 	{
 		key: 'kolthare',
@@ -139,7 +144,8 @@ export const GEMS: Gem[] = [
 		crowd: empty,
 		verdict: 'worth',
 		split: [34, 42, 18, 6],
-		scene: 'cove'
+		scene: 'cove',
+		photo: { src: '/gems/kolthare.webp', credit: 'आर्या जोशी · CC BY-SA 4.0' }
 	},
 	{
 		key: 'pawas',
@@ -159,7 +165,8 @@ export const GEMS: Gem[] = [
 		crowd: calm,
 		verdict: 'must',
 		split: [48, 30, 16, 6],
-		scene: 'cliff'
+		scene: 'cliff',
+		photo: { src: '/gems/ladghar.webp', credit: 'Debduttachaudhury1982 · CC BY-SA 4.0' }
 	}
 ];
 

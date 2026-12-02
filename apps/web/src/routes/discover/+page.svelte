@@ -139,7 +139,6 @@
 					</div>
 				{/if}
 			</div>
-			<div class="laterite-course" aria-hidden="true"></div>
 		{/if}
 
 		<section aria-labelledby="cat-title" class="flex scroll-scope flex-col gap-3">
@@ -369,8 +368,6 @@
 					<ScrollProgress />
 				</section>
 			{/if}
-
-			<div class="laterite-course" aria-hidden="true"></div>
 
 			{#if full(data.gems.length)}
 				<section aria-labelledby="gems-title" class="flex flex-col gap-3">

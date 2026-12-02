@@ -135,7 +135,7 @@
 	aria-labelledby="gems-title"
 	{@attach (node) => visible(node, (v) => (onScreen = v))}
 >
-	<Edge kind="wave" color="var(--beige)" />
+	<Edge kind="wave" color="var(--sea-wash)" />
 	<div class="j-wrap">
 		<p class="j-caps eyebrow">{tr(GEMS_COPY.eyebrow)}</p>
 		<h2 id="gems-title" class="j-h2">{tr(GEMS_COPY.title)}</h2>
@@ -184,7 +184,17 @@
 				onclick={(e) => cardClick(e, i)}
 				draggable="false"
 			>
-				<span class="art"><GemScene scene={g.scene} tone={i} /></span>
+				<span class="art"
+					>{#if g.photo}<img
+							src={g.photo.src}
+							alt=""
+							width="600"
+							height="800"
+							loading={Math.abs(c.d) < 1.5 ? 'eager' : 'lazy'}
+							decoding="async"
+							draggable="false"
+						/>{:else}<GemScene scene={g.scene} tone={i} />{/if}</span
+				>
 				<span class="shade"></span>
 				<span class="badge"><InkIcon name="gem" size={14} stroke={3} />{tr(GEMS_COPY.badge)}</span>
 				<span class="foot">
@@ -248,6 +258,7 @@
 			</div>
 			<p class="votes"><strong>{tr(VERDICTS[gem.verdict])}</strong> · {tr(GEMS_COPY.votes)}</p>
 			<p class="sample">{tr(GEMS_COPY.sample)}</p>
+			{#if gem.photo}<p class="credit">Photo: {gem.photo.credit} · Wikimedia Commons</p>{/if}
 		</div>
 	</div>
 </section>
@@ -256,7 +267,7 @@
 	.gems {
 		position: relative;
 		z-index: 3;
-		background: var(--beige);
+		background: var(--sea-wash);
 		padding: 72px 0 96px;
 		overflow-x: clip;
 	}
@@ -315,6 +326,16 @@
 	.art {
 		position: absolute;
 		inset: -10px -40px;
+	}
+	.art img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transform: translateX(calc(var(--shift, 0) * -26px)) scale(1.04);
+		transition: transform 0.6s var(--j-ease-out);
+		user-select: none;
 	}
 	.shade {
 		position: absolute;
@@ -455,6 +476,11 @@
 	}
 	.sample {
 		font-size: 12px;
+		color: var(--muted);
+	}
+	.credit {
+		margin-top: 4px;
+		font-size: 11px;
 		color: var(--muted);
 	}
 	@media (prefers-reduced-motion: no-preference) {

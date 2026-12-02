@@ -66,7 +66,7 @@
 </script>
 
 <section class="planner" id="plan" aria-labelledby="plan-title">
-	<Edge kind="torn" color="var(--beige)" />
+	<Edge kind="torn" color="var(--coconut-wash)" />
 	<div class="j-wrap grid">
 		<div class="copy">
 			<p class="j-caps eyebrow">{tr(PLANNER.eyebrow)}</p>
@@ -219,7 +219,7 @@
 	.planner {
 		position: relative;
 		z-index: 6;
-		background: var(--beige);
+		background: var(--coconut-wash);
 		padding: 104px 0;
 	}
 	.grid {

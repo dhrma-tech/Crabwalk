@@ -66,7 +66,7 @@
 </script>
 
 <section class="meet" id="crabby" aria-labelledby="meet-title">
-	<Edge kind="wave" color="var(--sky)" />
+	<Edge kind="wave" color="var(--mango-wash)" />
 	<div class="j-wrap">
 		<div class="head">
 			<span class="badge j-caps">{tr(CRABBY.eyebrow)}</span>
@@ -138,7 +138,7 @@
 	.meet {
 		position: relative;
 		z-index: 5;
-		background: var(--sky);
+		background: var(--mango-wash);
 		padding: 88px 0 112px;
 		overflow-x: clip;
 	}
