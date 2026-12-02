@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Brand mark (user choice, 2026-11-03): the Crabby crab silhouette and `crabwalk` in lowercase Figtree 700, kokum.
+	// Brand mark: the Crabby crab silhouette and `Crabwalk` in Gloock (the landing wordmark, redesign §2), laterite crab, ink word.
 	// Decorative: the link around it carries the name.
 	import Crabby from './CrabbyMark.svelte';
 
@@ -8,12 +8,12 @@
 
 <span class="flex shrink-0 items-center gap-1 text-kokum" aria-hidden="true">
 	<Crabby {size} />
-	{#if wordmark}<span class="wordmark leading-none" lang="en">crabwalk</span>{/if}
+	{#if wordmark}<span class="wordmark leading-none text-text" lang="en">Crabwalk</span>{/if}
 </span>
 
 <style>
 	.wordmark {
-		font: 700 24px/30px var(--font-body);
+		font: 400 26px/30px var(--font-display);
 		letter-spacing: -0.02em;
 	}
 </style>

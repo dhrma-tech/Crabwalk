@@ -23,6 +23,7 @@
 	import ReportProblem from '#lib/components/listing/ReportProblem.svelte';
 	import VerdictGauge from '#lib/components/rating/VerdictGauge.svelte';
 	import VerdictVote from '#lib/components/rating/VerdictVote.svelte';
+	import SectionTabs from '#lib/components/listing/SectionTabs.svelte';
 	import SubScores from '#lib/components/rating/SubScores.svelte';
 	import Reviews from '#lib/components/rating/Reviews.svelte';
 	import type { PageProps } from './$types';
@@ -95,12 +96,19 @@
 					</div>
 				{/if}
 			</header>
+			<SectionTabs
+				items={[
+					{ id: 'prices', label: m.prices_title() },
+					{ id: 'amenities', label: m.amenities() },
+					{ id: 'reviews', label: m.reviews_title() }
+				]}
+			/>
 
 			{#if s.description}<p class="order-5 max-w-170 type-lead whitespace-pre-line lg:order-none">
 					{s.description}
 				</p>{/if}
 
-			<section class="order-6 flex flex-col gap-3 lg:order-none">
+			<section id="amenities" class="order-6 flex scroll-mt-32 flex-col gap-3 lg:order-none">
 				<h2 class="type-h2">{m.amenities()}</h2>
 				<ul class="grid grid-cols-2 gap-2 sm:grid-cols-3" data-clip-check>
 					{#each amenities as [a, Icon] (a)}
@@ -161,7 +169,7 @@
 				</section>
 			{/if}
 
-			<div class="order-10 lg:order-none">
+			<div id="reviews" class="order-10 scroll-mt-32 lg:order-none">
 				<Reviews reviews={data.ratings.reviews} summaries={data.ratings.summaries} />
 			</div>
 
@@ -185,11 +193,17 @@
 					groups={data.ratings.groups}
 					mine={data.ratings.mine}
 				/>
+				<a
+					href="#vote"
+					class="mt-2 inline-flex min-h-11 items-center type-body-strong text-kokum lg:hidden"
+					>{m.vote_jump()} ↓</a
+				>
 			</div>
 			<div class="order-3 lg:order-none">
 				<SubScores dims={data.dims} subs={data.ratings.subs} />
 			</div>
-			<div class="order-4 lg:order-none">
+			<!-- Phones: prices first, the vote form after the reviews (redesign §4.3). -->
+			<div class="order-10 lg:order-none">
 				<VerdictVote
 					type="stay"
 					id={s.id}
@@ -200,7 +214,7 @@
 				/>
 			</div>
 
-			<section class="order-9 flex flex-col gap-3 lg:order-none">
+			<section id="prices" class="order-4 flex scroll-mt-32 flex-col gap-3 lg:order-none">
 				<h2 class="type-h2">{m.prices_title()}</h2>
 				<PriceTable rows={data.prices} />
 				{#if data.prices.filter((r) => r.price).length >= 2}<PriceTip slug={data.stay.slug} />{/if}

@@ -98,8 +98,9 @@
 <div
 	role="toolbar"
 	aria-label={m.actions_label()}
-	class="fixed inset-x-0 bottom-(--nav-h) max-lg:glass z-bar flex items-center gap-2 border-t border-border px-4 py-2 lg:sticky lg:top-[calc(var(--bar-h)+1rem)] lg:bottom-auto lg:z-auto lg:rounded-lg lg:border-0 lg:bg-surface lg:p-3 lg:shadow-e1 print:hidden"
+	class="fixed inset-x-3 bottom-[calc(var(--nav-h)+10px)] max-lg:print-card max-lg:rounded-[26px] max-lg:bg-surface z-bar flex items-center gap-2 px-3 py-2 lg:sticky lg:top-[calc(var(--bar-h)+1rem)] lg:bottom-auto lg:z-auto lg:rounded-lg lg:border-0 lg:bg-surface lg:p-3 lg:shadow-e1 print:hidden"
 	data-testid="action-bar"
+	data-action-bar
 >
 	{#if coords}
 		<a

@@ -30,6 +30,7 @@
 	import VerdictGauge from '#lib/components/rating/VerdictGauge.svelte';
 	import VerdictVote from '#lib/components/rating/VerdictVote.svelte';
 	import Reviews from '#lib/components/rating/Reviews.svelte';
+	import SectionTabs from '#lib/components/listing/SectionTabs.svelte';
 	import type { PageProps } from './$types';
 
 	// Layout order LOCKED (FRONTEND §7.2) on phones; CSS `order` keeps it while laptops split into a story
@@ -136,6 +137,16 @@
 							label={p.monsoonReason || msg(`monsoon_${p.monsoon}`)}
 						/>{/if}
 				</div>
+				<!-- Redesign §4.3: the essentials on the first screen, as chips. -->
+				<ul class="flex flex-wrap gap-2 empty:hidden" data-testid="quick-facts">
+					{#each [{ Icon: Clock, v: timings }, { Icon: Ticket, v: p.fee }, { Icon: CalendarDays, v: p.bestTime }] as { Icon, v }, i (i)}
+						{#if v}<li
+								class="flex min-h-9 items-center gap-1.5 rounded-full bg-lagoon-50 px-3 type-small text-lagoon-ink"
+							>
+								<Icon size={16} aria-hidden="true" />{v}
+							</li>{/if}
+					{/each}
+				</ul>
 				{#if p.coords}
 					<!-- Place → map hand-off (Report 1 §4.3): the map opens on this pin, sheet at half height. -->
 					<div>
@@ -146,13 +157,21 @@
 					</div>
 				{/if}
 			</header>
+			<SectionTabs
+				items={[
+					{ id: 'story', label: m.place_story() },
+					{ id: 'facts', label: m.facts() },
+					{ id: 'reviews', label: m.reviews_title() },
+					{ id: 'nearby', label: m.nearby() }
+				]}
+			/>
 
 			{#if p.audio}<div class="order-2 lg:order-none">
 					<AudioGuide path={p.audio.storage_path} transcript={p.audio.transcript} />
 				</div>{/if}
 
 			{#if story.length || p.text.history || p.text.significance}
-				<div class="order-6 flex max-w-170 flex-col gap-8 lg:order-none">
+				<div id="story" class="order-6 flex max-w-170 scroll-mt-32 flex-col gap-8 lg:order-none">
 					{#if story.length}
 						<section class="flex flex-col gap-3">
 							<h2 class="type-h2">{m.place_story()}</h2>
@@ -188,7 +207,7 @@
 			{/if}
 
 			{#if data.nearby.listings.length || data.nearby.utilities.length}
-				<section class="order-9 flex flex-col gap-3 lg:order-none">
+				<section id="nearby" class="order-9 flex scroll-mt-32 flex-col gap-3 lg:order-none">
 					<h2 class="type-h2">{m.nearby()}</h2>
 					<NearbyList listings={data.nearby.listings} utilities={data.nearby.utilities} />
 				</section>
@@ -232,7 +251,7 @@
 				</p>
 			</section>
 
-			<div class="order-12 lg:order-none">
+			<div id="reviews" class="order-12 scroll-mt-32 lg:order-none">
 				<Reviews reviews={data.ratings.reviews} summaries={data.ratings.summaries} />
 			</div>
 
@@ -256,8 +275,14 @@
 					groups={data.ratings.groups}
 					mine={data.ratings.mine}
 				/>
+				<a
+					href="#vote"
+					class="mt-2 inline-flex min-h-11 items-center type-body-strong text-kokum lg:hidden"
+					>{m.vote_jump()} ↓</a
+				>
 			</div>
-			<div class="order-4 lg:order-none">
+			<!-- Phones: the vote form sits after the reviews (redesign §4.3); the gauge links to it. -->
+			<div class="order-12 lg:order-none">
 				<VerdictVote
 					type="place"
 					id={p.id}
@@ -268,7 +293,7 @@
 				/>
 			</div>
 
-			<section class="order-5 flex flex-col gap-3 lg:order-none">
+			<section id="facts" class="order-5 flex scroll-mt-32 flex-col gap-3 lg:order-none">
 				<h2 class="type-h2">{m.facts()}</h2>
 				<Facts
 					rows={[

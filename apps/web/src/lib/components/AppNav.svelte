@@ -11,7 +11,7 @@
 	import { isActive, isJournal } from '#lib/nav.ts';
 	import Crabby from './CrabbyMark.svelte';
 
-	// Phones (Report 2 §7.1): a floating glass bar 12 px above the safe area with Crabby raised in the centre;
+	// Phones (redesign §4.1): a floating paper dock with an ink border and print shadow (was a glass bar), 12 px above the safe area with Crabby raised in the centre;
 	// the current item gets a kokum icon and dot. Laptops navigate from the top bar (T-3). Hidden while typing
 	// (the on-screen keyboard is up), on /navigate and under the emergency card.
 	const items = [
@@ -49,6 +49,7 @@
 
 <nav
 	style:view-transition-name="appnav"
+	data-appnav
 	aria-label={m.nav_label()}
 	data-clip-check
 	class={[
@@ -56,7 +57,7 @@
 		hidden && 'hidden'
 	]}
 >
-	<ul class="glass relative grid h-17 grid-cols-5 rounded-xl shadow-e2">
+	<ul class="print-card relative grid h-17 grid-cols-5 rounded-[26px] bg-surface">
 		<li
 			class={[
 				'pointer-events-none absolute inset-y-0 left-0 flex w-1/5 justify-center transition-[transform,opacity] duration-(--dur-state) ease-(--ease-inout)',

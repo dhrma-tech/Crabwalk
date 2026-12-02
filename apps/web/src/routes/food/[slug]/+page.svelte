@@ -18,6 +18,7 @@
 	import ReportProblem from '#lib/components/listing/ReportProblem.svelte';
 	import VerdictGauge from '#lib/components/rating/VerdictGauge.svelte';
 	import VerdictVote from '#lib/components/rating/VerdictVote.svelte';
+	import SectionTabs from '#lib/components/listing/SectionTabs.svelte';
 	import SubScores from '#lib/components/rating/SubScores.svelte';
 	import Reviews from '#lib/components/rating/Reviews.svelte';
 	import type { PageProps } from './$types';
@@ -84,13 +85,21 @@
 					</div>
 				{/if}
 			</header>
+			<SectionTabs
+				items={[
+					{ id: 'dishes', label: m.signature_dishes() },
+					{ id: 'menu', label: m.menu() },
+					{ id: 'hours', label: m.hours() },
+					{ id: 'reviews', label: m.reviews_title() }
+				]}
+			/>
 
 			{#if e.description}<p class="order-5 max-w-170 type-lead whitespace-pre-line lg:order-none">
 					{e.description}
 				</p>{/if}
 
 			{#if e.dishes.length}
-				<section class="order-6 flex flex-col gap-3 lg:order-none">
+				<section id="dishes" class="order-6 flex scroll-mt-32 flex-col gap-3 lg:order-none">
 					<h2 class="type-h2">{m.signature_dishes()}</h2>
 					<ul class="flex flex-wrap gap-2" data-clip-check>
 						{#each e.dishes as d (d.slug)}
@@ -118,7 +127,7 @@
 			{/if}
 
 			{#if e.menu.length}
-				<section class="order-7 flex flex-col gap-3 lg:order-none">
+				<section id="menu" class="order-7 flex scroll-mt-32 flex-col gap-3 lg:order-none">
 					<h2 class="type-h2">{m.menu()}</h2>
 					<ul class="gap-8 rounded-lg bg-surface p-4 shadow-e1 sm:columns-2" data-clip-check>
 						{#each e.menu.map(menuLine) as item, i (i)}
@@ -137,12 +146,12 @@
 				</section>
 			{/if}
 
-			<section class="order-9 flex flex-col gap-3 lg:order-none">
+			<section id="hours" class="order-9 flex scroll-mt-32 flex-col gap-3 lg:order-none">
 				<h2 class="type-h2">{m.hours()}</h2>
 				<Hours rows={e.hours} />
 			</section>
 
-			<div class="order-11 lg:order-none">
+			<div id="reviews" class="order-11 scroll-mt-32 lg:order-none">
 				<Reviews reviews={data.ratings.reviews} summaries={data.ratings.summaries} />
 			</div>
 
@@ -166,11 +175,17 @@
 					groups={data.ratings.groups}
 					mine={data.ratings.mine}
 				/>
+				<a
+					href="#vote"
+					class="mt-2 inline-flex min-h-11 items-center type-body-strong text-kokum lg:hidden"
+					>{m.vote_jump()} ↓</a
+				>
 			</div>
 			<div class="order-3 lg:order-none">
 				<SubScores dims={data.dims} subs={data.ratings.subs} />
 			</div>
-			<div class="order-4 lg:order-none">
+			<!-- Phones: the vote form after the reviews (redesign §4.3). -->
+			<div class="order-11 lg:order-none">
 				<VerdictVote
 					type="eatery"
 					id={e.id}

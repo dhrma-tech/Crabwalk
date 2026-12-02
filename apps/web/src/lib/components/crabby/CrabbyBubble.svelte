@@ -153,7 +153,8 @@
 	{/if}
 	{#if chips.length}
 		<div
-			class="fixed right-4 bottom-[calc(var(--nav-h)+var(--actions-h)+8px)] z-bar flex flex-col items-end gap-2 lg:hidden print:hidden"
+			class="fixed right-4 bottom-[calc(var(--nav-h)+var(--actions-h)+8px)] z-bar flex flex-col items-end gap-2 lg:hidden [:root:has([data-action-bar])_&]:hidden print:hidden"
+			data-crabby-chips
 		>
 			{#each chips as c (c)}
 				<button

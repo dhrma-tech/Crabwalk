@@ -39,6 +39,7 @@
 	import PanelLeftOpen from '@lucide/svelte/icons/panel-left-open';
 	import PanelLeftClose from '@lucide/svelte/icons/panel-left-close';
 	import TripSetup from '#lib/components/plan/TripSetup.svelte';
+	import NoPhoto from '#lib/components/NoPhoto.svelte';
 	import type { OpResult, WorkspaceOp } from '#lib/server/planner/workspace.ts';
 	import type { StripLeg } from '#lib/nav/strip.ts';
 	import type { PageProps } from './$types';
@@ -198,6 +199,15 @@
 	);
 	const editable = $derived(data.role !== 'viewer');
 	const isOwner = $derived(data.role === 'owner');
+	// Redesign §4.4: a new, empty trip opens as a focused 3-step planner, not the workspace with an empty map.
+	const fresh = $derived(!!data.setup && !data.setup.hasStops && editable);
+	async function setupDone() {
+		await invalidateAll();
+		open.setup = false;
+		open.itinerary = true;
+		await tick();
+		document.getElementById('itinerary')?.scrollIntoView({ behavior: 'smooth' });
+	}
 	type Days = { kind: PlanStop['kind']; entity_id: string }[][];
 	const wreq = (body: Record<string, unknown>, reload = true): Req => ({
 		path: '/workspace',
@@ -435,329 +445,359 @@
 
 <Meta title={data.trip.title} />
 <TopBar title={data.trip.title} back />
-<!-- Laptops: exactly the viewport under the top bar, so only the sections column scrolls. -->
-<main
-	id="main"
-	class="relative min-h-0 flex-1 lg:flex lg:h-[calc(100dvh-var(--bar-h))] lg:flex-none print:block print:h-auto"
->
-	<h1 class="sr-only">{data.trip.title}</h1>
-	<!-- Laptops: the outline rail stays collapsed until tapped (a slim strip with one button). -->
-	{#if !rail}
-		<div class="hidden shrink-0 border-r border-border p-2 lg:block print:hidden">
-			<IconButton
-				label={m.plan_outline_show()}
-				aria-expanded="false"
-				aria-controls="plan-outline"
-				onclick={() => (rail = true)}><PanelLeftOpen size={20} aria-hidden="true" /></IconButton
-			>
-		</div>
-	{/if}
-	<aside
-		id="plan-outline"
-		class={[
-			'hidden w-56 shrink-0 flex-col gap-4 overflow-y-auto border-r border-border p-4 print:hidden',
-			rail && 'lg:flex'
-		]}
+{#if fresh && data.setup}
+	<main
+		id="main"
+		class="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-5 pt-3 pb-10 lg:pt-10"
 	>
-		<div class="-mt-1 -ml-1">
-			<IconButton
-				label={m.plan_outline_hide()}
-				aria-expanded="true"
-				aria-controls="plan-outline"
-				onclick={() => (rail = false)}><PanelLeftClose size={20} aria-hidden="true" /></IconButton
-			>
+		<h1 class="sr-only">{data.trip.title}</h1>
+		<div class="print-card relative h-28 overflow-hidden rounded-xl lg:h-40">
+			<NoPhoto category="beach" label={false} />
 		</div>
-		<Outline items={outline} label={m.plan_outline()} variant="rail" onpick={pick} />
-		<button
-			type="button"
-			class="row-link inline-flex min-h-10 items-center rounded-md px-3 type-small text-text-2"
-			onclick={toggleAll}>{allOpen ? m.plan_collapse_all() : m.plan_expand_all()}</button
-		>
-	</aside>
-
-	<div
-		class="absolute inset-0 lg:relative lg:inset-auto lg:order-last lg:flex-1 print:hidden"
-		role="region"
-		aria-label={m.plan_map()}
-	>
-		{#if mapFailed}
-			<div class="size-full bg-surface-2"></div>
-		{:else}
-			<MapView
-				tilesBase={PMTILES_BASE_URL!.replace(/\/$/, '')}
-				showPins={false}
-				initial={firstPt}
-				{padBottom}
-				stops={mapStops}
-				stopLine={!focused}
-				{activeStop}
-				onstop={showStop}
-				onselect={() => {}}
-				onerror={() => (mapFailed = true)}
+		<div class="flex flex-col gap-1">
+			<p class="type-display">{m.wiz_title()}</p>
+			<p class="type-body text-text-2">{m.wiz_sub()}</p>
+		</div>
+		<div class="print-card rounded-xl bg-surface p-5 lg:p-7">
+			<TripSetup
+				tripId={data.trip.id}
+				starts={data.setup.starts}
+				tomorrow={data.setup.tomorrow}
+				values={data.setup.values}
+				hasStops={false}
+				ondone={setupDone}
 			/>
-		{/if}
-	</div>
-
-	<BottomSheet bind:snap column>
-		<div class="flex flex-col gap-5 lg:py-6">
-			<header class="flex flex-col gap-3">
-				<div class="flex items-start gap-2">
-					{#if isOwner}
-						<form
-							method="POST"
-							action="?/rename"
-							use:submitting
-							class="flex min-w-0 flex-1 gap-2 print:hidden"
-						>
-							<label class="sr-only" for="trip-title">{m.plan_rename()}</label>
-							<input
-								id="trip-title"
-								name="title"
-								value={data.trip.title}
-								maxlength="120"
-								class="field h-12 min-w-0 flex-1 px-3 type-h3 text-text"
-							/>
-							<Button type="submit" variant="secondary">{m.plan_save()}</Button>
-						</form>
-					{:else}
-						<p class="min-w-0 flex-1 py-2.5 type-h3 print:hidden">{data.trip.title}</p>
-					{/if}
-					<div class="print:hidden">
-						<IconButton
-							label={m.plan_share_title()}
-							aria-haspopup="dialog"
-							onclick={() => sheet?.showModal()}><Share2 size={20} aria-hidden="true" /></IconButton
-						>
-					</div>
-				</div>
-				<h2 class="hidden type-h1 print:block">{data.trip.title}</h2>
-				<p class="flex flex-wrap items-center gap-2">
-					{#each [m.plan_n_days( { n: data.trip.days } ), data.trip.start, msg(`pace_${data.trip.pace}`)].filter(Boolean) as t (t)}
-						<span
-							class="inline-flex min-h-7 items-center rounded-full bg-surface-2 px-3 type-label text-text-2"
-							>{t}</span
-						>
-					{/each}
-					{#if !editable}<span
-							class="inline-flex min-h-7 items-center rounded-full bg-surface-2 px-3 type-label text-text-2"
-							>{m.plan_view_only()}</span
-						>{/if}
-				</p>
-				{#if editable}
-					<div class="flex items-center gap-1 print:hidden">
-						<span
-							class="inline-flex min-w-0 flex-1 items-center gap-1.5 type-small text-text-2"
-							role="status"
-							data-testid="save-status"
-							data-status={sync.status}
-						>
-							{#if sync.status === 'offline'}<CloudOff
-									size={16}
-									aria-hidden="true"
-								/>{m.plan_offline_sync()}
-							{:else if sync.status === 'saving'}{m.plan_saving()}
-							{:else}<Check size={16} aria-hidden="true" />{m.plan_saved()}{/if}
-						</span>
-						<IconButton label={m.plan_undo()} disabled={!sync.canUndo} onclick={() => sync.undo()}
-							><Undo2 size={20} aria-hidden="true" /></IconButton
-						>
-						<IconButton label={m.plan_redo()} disabled={!sync.canRedo} onclick={() => sync.redo()}
-							><Redo2 size={20} aria-hidden="true" /></IconButton
-						>
-					</div>
-				{/if}
-			</header>
-
-			<div class="sticky top-0 z-map-ui -mx-5 bg-surface px-5 py-2 lg:hidden print:hidden">
-				<Outline items={outline} label={m.plan_outline()} variant="chips" onpick={pick} />
+		</div>
+	</main>
+{:else}
+	<!-- Laptops: exactly the viewport under the top bar, so only the sections column scrolls. -->
+	<main
+		id="main"
+		class="relative min-h-0 flex-1 lg:flex lg:h-[calc(100dvh-var(--bar-h))] lg:flex-none print:block print:h-auto"
+	>
+		<h1 class="sr-only">{data.trip.title}</h1>
+		<!-- Laptops: the outline rail stays collapsed until tapped (a slim strip with one button). -->
+		{#if !rail}
+			<div class="hidden shrink-0 border-r border-border p-2 lg:block print:hidden">
+				<IconButton
+					label={m.plan_outline_show()}
+					aria-expanded="false"
+					aria-controls="plan-outline"
+					onclick={() => (rail = true)}><PanelLeftOpen size={20} aria-hidden="true" /></IconButton
+				>
 			</div>
+		{/if}
+		<aside
+			id="plan-outline"
+			class={[
+				'hidden w-56 shrink-0 flex-col gap-4 overflow-y-auto border-r border-border p-4 print:hidden',
+				rail && 'lg:flex'
+			]}
+		>
+			<div class="-mt-1 -ml-1">
+				<IconButton
+					label={m.plan_outline_hide()}
+					aria-expanded="true"
+					aria-controls="plan-outline"
+					onclick={() => (rail = false)}><PanelLeftClose size={20} aria-hidden="true" /></IconButton
+				>
+			</div>
+			<Outline items={outline} label={m.plan_outline()} variant="rail" onpick={pick} />
+			<button
+				type="button"
+				class="row-link inline-flex min-h-10 items-center rounded-md px-3 type-small text-text-2"
+				onclick={toggleAll}>{allOpen ? m.plan_collapse_all() : m.plan_expand_all()}</button
+			>
+		</aside>
 
-			{#if data.setup}
-				<WorkspaceSection id="setup" title={m.plan_setup()} bind:open={open.setup}>
-					{#key data.trip.id}
-						<TripSetup
-							tripId={data.trip.id}
-							starts={data.setup.starts}
-							tomorrow={data.setup.tomorrow}
-							values={data.setup.values}
-							hasStops={data.setup.hasStops}
-							ondone={async () => {
-								await invalidateAll();
-								open.setup = false;
-								open.itinerary = true;
-								await tick();
-								document.getElementById('itinerary')?.scrollIntoView({ behavior: 'smooth' });
-							}}
-						/>
-					{/key}
-				</WorkspaceSection>
+		<div
+			class="absolute inset-0 lg:relative lg:inset-auto lg:order-last lg:flex-1 print:hidden"
+			role="region"
+			aria-label={m.plan_map()}
+		>
+			{#if mapFailed}
+				<div class="size-full bg-surface-2"></div>
+			{:else}
+				<MapView
+					tilesBase={PMTILES_BASE_URL!.replace(/\/$/, '')}
+					showPins={false}
+					initial={firstPt}
+					{padBottom}
+					stops={mapStops}
+					stopLine={!focused}
+					{activeStop}
+					onstop={showStop}
+					onselect={() => {}}
+					onerror={() => (mapFailed = true)}
+				/>
 			{/if}
+		</div>
 
-			<WorkspaceSection id="overview" title={m.plan_overview()} bind:open={open.overview}>
-				{#if data.budget}
-					<BudgetCard budget={data.budget} flat {editable} onsave={(budget) => patch({ budget })} />
-				{/if}
-				<!-- Estimate vs actual (§5): the budget card's total against the sum of logged spends. -->
-				{#if data.spends.length}
-					<p class="type-body" data-testid="spent">
-						{data.budget
-							? m.plan_spent({ spent: formatINR(spent), estimate: formatINR(data.budget.total) })
-							: m.plan_spent_total({ spent: formatINR(spent) })}
-					</p>
-				{/if}
-				<!-- P12 steps H and M: the full trip report (live, versions, PDF, share) and the user's journal. -->
-				<div class="flex flex-wrap gap-2 print:hidden">
-					<Button variant="secondary" href={resolve('/plan/[id]/report', { id: data.trip.id })}
-						>{m.plan_report()}</Button
-					>
-					<Button variant="secondary" href={resolve('/plan/[id]/journal', { id: data.trip.id })}
-						>{m.journal_title()}</Button
-					>
-				</div>
-				<div class={block} data-testid="on-the-day">
-					<h3 class="type-h3">{m.live_title()}</h3>
-					<div class="flex flex-wrap gap-2">
-						<Button href={resolve('/trip/live/[id]', { id: data.trip.id })}>{m.live_open()}</Button>
-						<Button variant="secondary" href={`${resolve('/navigate')}?trip=${data.trip.id}&day=1`}
-							>{m.live_navigate_day()}</Button
-						>
-					</div>
-					<p class="type-small text-text-2" data-testid="offline-ready">
-						{routesCached ? m.plan_offline_ready() : m.plan_offline_pending()}
-					</p>
-					{#if editable}<form
-							method="POST"
-							action="?/suggest"
-							use:submitting={() =>
-								async ({ update }) =>
-									update({ reset: false })}
-							class="flex flex-wrap items-end gap-2"
-						>
-							<label class="flex flex-col gap-1.5 type-small text-text-2"
-								>{m.plan_days()}<select name="day" class="field h-12 px-3 type-body text-text"
-									>{#each data.days as d, i (i)}<option value={i + 1}
-											>{m.plan_day_n({ n: i + 1 })}{d.date ? ` · ${d.date}` : ''}</option
-										>{/each}</select
-								></label
+		<BottomSheet bind:snap column>
+			<div class="flex flex-col gap-5 lg:py-6">
+				<header class="flex flex-col gap-3">
+					<div class="flex items-start gap-2">
+						{#if isOwner}
+							<form
+								method="POST"
+								action="?/rename"
+								use:submitting
+								class="flex min-w-0 flex-1 gap-2 print:hidden"
 							>
-							<Button type="submit" variant="ghost">{m.plan_suggest_order()}</Button>
-						</form>{/if}
-					{#if form?.suggest}
-						<div
-							class="flex flex-col gap-2 rounded-md bg-surface-2 p-3"
-							data-testid="order-suggestion"
-						>
-							{#if form.suggest.savedMin > 0}
-								<p class="type-body">{m.plan_suggest_saves({ n: form.suggest.savedMin })}</p>
-								<p class="type-small">{form.suggest.names.join(' → ')}</p>
-								<form method="POST" action="?/applyOrder" use:submitting>
-									<input type="hidden" name="day" value={form.suggest.day} />
-									<Button type="submit">{m.crabby_apply()}</Button>
-								</form>
-							{:else}
-								<p class="type-body">{m.plan_suggest_none()}</p>
-							{/if}
+								<label class="sr-only" for="trip-title">{m.plan_rename()}</label>
+								<input
+									id="trip-title"
+									name="title"
+									value={data.trip.title}
+									maxlength="120"
+									class="field h-12 min-w-0 flex-1 px-3 type-h3 text-text"
+								/>
+								<Button type="submit" variant="secondary">{m.plan_save()}</Button>
+							</form>
+						{:else}
+							<p class="min-w-0 flex-1 py-2.5 type-h3 print:hidden">{data.trip.title}</p>
+						{/if}
+						<div class="print:hidden">
+							<IconButton
+								label={m.plan_share_title()}
+								aria-haspopup="dialog"
+								onclick={() => sheet?.showModal()}
+								><Share2 size={20} aria-hidden="true" /></IconButton
+							>
+						</div>
+					</div>
+					<h2 class="hidden type-h1 print:block">{data.trip.title}</h2>
+					<p class="flex flex-wrap items-center gap-2">
+						{#each [m.plan_n_days( { n: data.trip.days } ), data.trip.start, msg(`pace_${data.trip.pace}`)].filter(Boolean) as t (t)}
+							<span
+								class="inline-flex min-h-7 items-center rounded-full bg-surface-2 px-3 type-label text-text-2"
+								>{t}</span
+							>
+						{/each}
+						{#if !editable}<span
+								class="inline-flex min-h-7 items-center rounded-full bg-surface-2 px-3 type-label text-text-2"
+								>{m.plan_view_only()}</span
+							>{/if}
+					</p>
+					{#if editable}
+						<div class="flex items-center gap-1 print:hidden">
+							<span
+								class="inline-flex min-w-0 flex-1 items-center gap-1.5 type-small text-text-2"
+								role="status"
+								data-testid="save-status"
+								data-status={sync.status}
+							>
+								{#if sync.status === 'offline'}<CloudOff
+										size={16}
+										aria-hidden="true"
+									/>{m.plan_offline_sync()}
+								{:else if sync.status === 'saving'}{m.plan_saving()}
+								{:else}<Check size={16} aria-hidden="true" />{m.plan_saved()}{/if}
+							</span>
+							<IconButton label={m.plan_undo()} disabled={!sync.canUndo} onclick={() => sync.undo()}
+								><Undo2 size={20} aria-hidden="true" /></IconButton
+							>
+							<IconButton label={m.plan_redo()} disabled={!sync.canRedo} onclick={() => sync.redo()}
+								><Redo2 size={20} aria-hidden="true" /></IconButton
+							>
 						</div>
 					{/if}
-				</div>
-			</WorkspaceSection>
+				</header>
 
-			<WorkspaceSection id="places" title={m.plan_places()} bind:open={open.places}>
-				{#each lists as l (l.id ?? 'default')}
-					<TripList
-						list={l}
-						days={data.days.length}
-						recommended={data.recommended}
-						{editable}
-						active={activeStop}
-						onop={op}
-						onmap={() => showList(l.id)}
-						onpick={(it) => pickStop(it.id, l.id)}
-					/>
-				{/each}
-				{#if editable}
-					<div class="print:hidden">
-						<Button
-							variant="secondary"
-							onclick={() => op({ op: 'list.create', title: m.plan_list_new() })}
-							>{m.plan_list_new()}</Button
+				<div class="sticky top-0 z-map-ui -mx-5 bg-surface px-5 py-2 lg:hidden print:hidden">
+					<Outline items={outline} label={m.plan_outline()} variant="chips" onpick={pick} />
+				</div>
+
+				{#if data.setup}
+					<WorkspaceSection id="setup" title={m.plan_setup()} bind:open={open.setup}>
+						{#key data.trip.id}
+							<TripSetup
+								tripId={data.trip.id}
+								starts={data.setup.starts}
+								tomorrow={data.setup.tomorrow}
+								values={data.setup.values}
+								hasStops={data.setup.hasStops}
+								ondone={setupDone}
+							/>
+						{/key}
+					</WorkspaceSection>
+				{/if}
+
+				<WorkspaceSection id="overview" title={m.plan_overview()} bind:open={open.overview}>
+					{#if data.budget}
+						<BudgetCard
+							budget={data.budget}
+							flat
+							{editable}
+							onsave={(budget) => patch({ budget })}
+						/>
+					{/if}
+					<!-- Estimate vs actual (§5): the budget card's total against the sum of logged spends. -->
+					{#if data.spends.length}
+						<p class="type-body" data-testid="spent">
+							{data.budget
+								? m.plan_spent({ spent: formatINR(spent), estimate: formatINR(data.budget.total) })
+								: m.plan_spent_total({ spent: formatINR(spent) })}
+						</p>
+					{/if}
+					<!-- P12 steps H and M: the full trip report (live, versions, PDF, share) and the user's journal. -->
+					<div class="flex flex-wrap gap-2 print:hidden">
+						<Button variant="secondary" href={resolve('/plan/[id]/report', { id: data.trip.id })}
+							>{m.plan_report()}</Button
+						>
+						<Button variant="secondary" href={resolve('/plan/[id]/journal', { id: data.trip.id })}
+							>{m.journal_title()}</Button
 						>
 					</div>
-				{/if}
-			</WorkspaceSection>
+					<div class={block} data-testid="on-the-day">
+						<h3 class="type-h3">{m.live_title()}</h3>
+						<div class="flex flex-wrap gap-2">
+							<Button href={resolve('/trip/live/[id]', { id: data.trip.id })}
+								>{m.live_open()}</Button
+							>
+							<Button
+								variant="secondary"
+								href={`${resolve('/navigate')}?trip=${data.trip.id}&day=1`}
+								>{m.live_navigate_day()}</Button
+							>
+						</div>
+						<p class="type-small text-text-2" data-testid="offline-ready">
+							{routesCached ? m.plan_offline_ready() : m.plan_offline_pending()}
+						</p>
+						{#if editable}<form
+								method="POST"
+								action="?/suggest"
+								use:submitting={() =>
+									async ({ update }) =>
+										update({ reset: false })}
+								class="flex flex-wrap items-end gap-2"
+							>
+								<label class="flex flex-col gap-1.5 type-small text-text-2"
+									>{m.plan_days()}<select name="day" class="field h-12 px-3 type-body text-text"
+										>{#each data.days as d, i (i)}<option value={i + 1}
+												>{m.plan_day_n({ n: i + 1 })}{d.date ? ` · ${d.date}` : ''}</option
+											>{/each}</select
+									></label
+								>
+								<Button type="submit" variant="ghost">{m.plan_suggest_order()}</Button>
+							</form>{/if}
+						{#if form?.suggest}
+							<div
+								class="flex flex-col gap-2 rounded-md bg-surface-2 p-3"
+								data-testid="order-suggestion"
+							>
+								{#if form.suggest.savedMin > 0}
+									<p class="type-body">{m.plan_suggest_saves({ n: form.suggest.savedMin })}</p>
+									<p class="type-small">{form.suggest.names.join(' → ')}</p>
+									<form method="POST" action="?/applyOrder" use:submitting>
+										<input type="hidden" name="day" value={form.suggest.day} />
+										<Button type="submit">{m.crabby_apply()}</Button>
+									</form>
+								{:else}
+									<p class="type-body">{m.plan_suggest_none()}</p>
+								{/if}
+							</div>
+						{/if}
+					</div>
+				</WorkspaceSection>
 
-			<WorkspaceSection id="itinerary" title={m.plan_itinerary()} bind:open={open.itinerary}>
-				<PlanDays
-					bind:tab
-					active={activeStop}
-					onpick={(s) => pickStop(s.id)}
-					days={data.days}
-					{editable}
-					links={false}
-					routes={routes?.days ?? []}
-					{routesLoading}
-					add={data.add}
-					onchange={moveStops}
-				/>
-			</WorkspaceSection>
+				<WorkspaceSection id="places" title={m.plan_places()} bind:open={open.places}>
+					{#each lists as l (l.id ?? 'default')}
+						<TripList
+							list={l}
+							days={data.days.length}
+							recommended={data.recommended}
+							{editable}
+							active={activeStop}
+							onop={op}
+							onmap={() => showList(l.id)}
+							onpick={(it) => pickStop(it.id, l.id)}
+						/>
+					{/each}
+					{#if editable}
+						<div class="print:hidden">
+							<Button
+								variant="secondary"
+								onclick={() => op({ op: 'list.create', title: m.plan_list_new() })}
+								>{m.plan_list_new()}</Button
+							>
+						</div>
+					{/if}
+				</WorkspaceSection>
 
-			<WorkspaceSection id="expenses" title={m.plan_expenses()} bind:open={open.expenses}>
-				<Expenses tripmates={data.tripmates} spends={data.spends} {editable} onop={op} />
-			</WorkspaceSection>
+				<WorkspaceSection id="itinerary" title={m.plan_itinerary()} bind:open={open.itinerary}>
+					<PlanDays
+						bind:tab
+						active={activeStop}
+						onpick={(s) => pickStop(s.id)}
+						days={data.days}
+						{editable}
+						links={false}
+						routes={routes?.days ?? []}
+						{routesLoading}
+						add={data.add}
+						onchange={moveStops}
+					/>
+				</WorkspaceSection>
 
-			<WorkspaceSection id="publish" title={m.plan_publish_title()} bind:open={open.publish}>
-				{#if data.published}
-					<p class="type-body" data-testid="publish-status">{msg(`route_${data.published}`)}</p>
-				{/if}
-				{#if isOwner && (!data.published || data.published === 'rejected')}
-					<p class="type-small text-text-2">{m.plan_publish_hint()}</p>
-					<form method="POST" action="?/publish" use:submitting>
-						<Button type="submit" variant="secondary">{m.plan_publish()}</Button>
-					</form>
-				{/if}
-				{#if data.isAdmin}
-					<form
-						method="POST"
-						action="?/readyMade"
-						use:submitting
-						class="flex flex-wrap items-end gap-2"
-					>
-						<label class="flex flex-col gap-1.5 type-small text-text-2">
-							{m.plan_ready_made_slug()}
-							<input
-								name="slug"
-								value={data.trip.slug ?? ''}
-								pattern={SLUG_PATTERN}
-								required
-								class="field h-12 px-3 type-body text-text"
-							/>
-						</label>
-						<Button type="submit" variant="ghost"
-							>{data.trip.is_ready_made ? m.plan_save() : m.plan_make_ready_made()}</Button
+				<WorkspaceSection id="expenses" title={m.plan_expenses()} bind:open={open.expenses}>
+					<Expenses tripmates={data.tripmates} spends={data.spends} {editable} onop={op} />
+				</WorkspaceSection>
+
+				<WorkspaceSection id="publish" title={m.plan_publish_title()} bind:open={open.publish}>
+					{#if data.published}
+						<p class="type-body" data-testid="publish-status">{msg(`route_${data.published}`)}</p>
+					{/if}
+					{#if isOwner && (!data.published || data.published === 'rejected')}
+						<p class="type-small text-text-2">{m.plan_publish_hint()}</p>
+						<form method="POST" action="?/publish" use:submitting>
+							<Button type="submit" variant="secondary">{m.plan_publish()}</Button>
+						</form>
+					{/if}
+					{#if data.isAdmin}
+						<form
+							method="POST"
+							action="?/readyMade"
+							use:submitting
+							class="flex flex-wrap items-end gap-2"
 						>
-						{#if form?.readyMade}<span class="type-small" role="status">{m.owner_saved()}</span
-							>{/if}
-					</form>
-				{/if}
-			</WorkspaceSection>
+							<label class="flex flex-col gap-1.5 type-small text-text-2">
+								{m.plan_ready_made_slug()}
+								<input
+									name="slug"
+									value={data.trip.slug ?? ''}
+									pattern={SLUG_PATTERN}
+									required
+									class="field h-12 px-3 type-body text-text"
+								/>
+							</label>
+							<Button type="submit" variant="ghost"
+								>{data.trip.is_ready_made ? m.plan_save() : m.plan_make_ready_made()}</Button
+							>
+							{#if form?.readyMade}<span class="type-small" role="status">{m.owner_saved()}</span
+								>{/if}
+						</form>
+					{/if}
+				</WorkspaceSection>
 
-			<div class="flex flex-wrap items-center justify-between gap-2 print:hidden">
-				<a href={resolve('/plan/new')} class="inline-flex min-h-11 items-center type-body"
-					>{m.plan_new()}</a
-				>
-				{#if isOwner}<form
-						method="POST"
-						action="?/delete"
-						onsubmit={(e) => {
-							if (!confirm(m.plan_delete_confirm())) e.preventDefault();
-						}}
+				<div class="flex flex-wrap items-center justify-between gap-2 print:hidden">
+					<a href={resolve('/plan/new')} class="inline-flex min-h-11 items-center type-body"
+						>{m.plan_new()}</a
 					>
-						<Button type="submit" variant="ghost">{m.plan_delete()}</Button>
-					</form>{/if}
+					{#if isOwner}<form
+							method="POST"
+							action="?/delete"
+							onsubmit={(e) => {
+								if (!confirm(m.plan_delete_confirm())) e.preventDefault();
+							}}
+						>
+							<Button type="submit" variant="ghost">{m.plan_delete()}</Button>
+						</form>{/if}
+				</div>
 			</div>
-		</div>
-	</BottomSheet>
-</main>
+		</BottomSheet>
+	</main>
+{/if}
 
 <!-- Share sheet: always rendered (closed) so the day links stay in the page for print-free sharing and tests. -->
 <dialog

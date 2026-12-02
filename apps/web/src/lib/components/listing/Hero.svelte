@@ -6,7 +6,7 @@
 	import { fadeIn } from '#lib/motion.ts';
 
 	// 16:9 hero (FRONTEND §3). Own or CC-licensed photos only (T-7); without one, the designed no-photo card.
-	// `immersive` (detail pages, Report 2 §9.2): phones get a full-bleed 4:5 photo under the transparent top bar
+	// `immersive` (detail pages, redesign §4.3): phones get a full-bleed 4:3 photo capped at 48 % of the screen under the transparent top bar
 	// (Page `overlay`); laptops a 16:9 card with --r-xl corners. A licensed photo shows its credit (author → source,
 	// licence → its deed; T-51) in a glass pill on the photo, above the content sheet that overlaps it on phones.
 	let {
@@ -26,7 +26,7 @@
 	class={[
 		'relative overflow-hidden bg-surface-2 bg-cover bg-center',
 		immersive
-			? '-mx-5 -mt-[calc(var(--bar-h)+env(safe-area-inset-top)+--spacing(2))] aspect-4/5 lg:mx-0 lg:mt-0 lg:rounded-xl'
+			? '-mx-5 -mt-[calc(var(--bar-h)+env(safe-area-inset-top)+--spacing(2))] aspect-4/3 max-h-[48svh] w-[calc(100%+2.5rem)] lg:mx-0 lg:mt-0 lg:w-auto lg:max-h-none lg:rounded-xl'
 			: 'aspect-video rounded-lg',
 		// No photo on a laptop: a 3:1 band rather than a 16:9 wall of tint.
 		immersive && (photo ? 'lg:aspect-video' : 'lg:aspect-3/1')
