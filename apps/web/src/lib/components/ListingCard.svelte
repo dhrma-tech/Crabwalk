@@ -78,12 +78,12 @@
 	class={[
 		'group relative text-text',
 		!row && [
-			'h-full rounded-lg bg-surface shadow-e1 transition-transform duration-(--dur-state) ease-brand motion-safe:hover:-translate-y-0.5',
-			'after:pointer-events-none after:absolute after:inset-0 after:rounded-lg after:opacity-0 after:shadow-e2 after:transition-opacity after:duration-(--dur-state) hover:after:opacity-100'
+			'print-card h-full rounded-[22px] bg-surface transition-transform duration-(--dur-state) ease-(--ease-spring) motion-safe:hover:-translate-y-1 motion-safe:hover:-rotate-[0.6deg]',
+			'after:pointer-events-none after:absolute after:inset-0 after:rounded-[22px] after:opacity-0 after:shadow-e2 after:transition-opacity after:duration-(--dur-state) hover:after:opacity-100'
 		],
 		both && [
-			'lg:h-full lg:rounded-lg lg:bg-surface lg:shadow-e1 lg:transition-transform lg:duration-(--dur-state) lg:ease-brand lg:motion-safe:hover:-translate-y-0.5',
-			'lg:after:pointer-events-none lg:after:absolute lg:after:inset-0 lg:after:rounded-lg lg:after:opacity-0 lg:after:shadow-e2 lg:after:transition-opacity lg:after:duration-(--dur-state) lg:hover:after:opacity-100'
+			'lg:print-card lg:h-full lg:rounded-[22px] lg:bg-surface lg:transition-transform lg:duration-(--dur-state) lg:ease-(--ease-spring) lg:motion-safe:hover:-translate-y-1 lg:motion-safe:hover:-rotate-[0.6deg]',
+			'lg:after:pointer-events-none lg:after:absolute lg:after:inset-0 lg:after:rounded-[22px] lg:after:opacity-0 lg:after:shadow-e2 lg:after:transition-opacity lg:after:duration-(--dur-state) lg:hover:after:opacity-100'
 		]
 	]}
 	data-clip-check
@@ -98,7 +98,7 @@
 				? 'flex max-lg:row-link max-lg:items-center max-lg:gap-3.5 max-lg:p-3 max-lg:focus-visible:-outline-offset-2 lg:h-full lg:flex-col lg:rounded-lg'
 				: row
 					? 'row-link flex items-center gap-3.5 p-3 focus-visible:-outline-offset-2'
-					: 'flex h-full flex-col rounded-lg',
+					: 'flex h-full flex-col rounded-[22px]',
 			row && save && (both ? 'max-lg:pr-16' : 'pr-16')
 		]}
 	>
@@ -106,10 +106,10 @@
 			class={[
 				'shrink-0 overflow-hidden bg-surface-2 bg-cover bg-center',
 				both
-					? 'max-lg:size-24 max-lg:rounded-md lg:aspect-[4/3] lg:w-full lg:rounded-t-lg'
+					? 'max-lg:size-24 max-lg:rounded-xl lg:aspect-[4/3] lg:w-full lg:rounded-t-[20px]'
 					: row
-						? 'size-24 rounded-md'
-						: 'aspect-[4/3] w-full rounded-t-lg'
+						? 'size-24 rounded-xl'
+						: 'aspect-[4/3] w-full rounded-t-[20px]'
 			]}
 			data-vt-photo
 			style:background-image={photo?.lqip ? `url(${photo.lqip})` : undefined}
