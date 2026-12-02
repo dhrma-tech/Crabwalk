@@ -28,11 +28,11 @@ describe('graphics', () => {
 		['heritage (shikhara)', { category: 'temple' }],
 		['land', { kind: 'eatery' }]
 	] as const)
-		it(`no-photo scene ${label}: ≤ 1.2 KB, aria-hidden, tokens only`, () => {
+		// Redesign §2: postcards use a fixed print palette (same in both themes), so no token-only rule.
+		it(`no-photo postcard ${label}: ≤ 3.5 KB, aria-hidden`, () => {
 			const { s, bytes } = svg(render(NoPhoto, { props }).body);
-			expect(bytes).toBeLessThanOrEqual(1229);
+			expect(bytes).toBeLessThanOrEqual(3584);
 			expect(s).toContain('aria-hidden="true"');
-			expect(s).not.toMatch(hexColour);
 		});
 
 	it('QR plaque ≤ 1.5 KB and decorative', () => {

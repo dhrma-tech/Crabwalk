@@ -106,14 +106,14 @@
 	{#if !isJournal(page.route.id)}
 		<link
 			rel="preload"
-			href="/fonts/text-var-latin.woff2"
+			href="/fonts/journal-text-latin.woff2"
 			as="font"
 			type="font/woff2"
 			crossorigin="anonymous"
 		/>
 		<link
 			rel="preload"
-			href="/fonts/display-400-latin.woff2"
+			href="/fonts/journal-display-latin.woff2"
 			as="font"
 			type="font/woff2"
 			crossorigin="anonymous"

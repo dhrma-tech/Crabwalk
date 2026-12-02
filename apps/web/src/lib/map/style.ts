@@ -168,16 +168,16 @@ export function mapColors(theme: MapTheme) {
 	const light = theme === 'light';
 	return {
 		land: light ? '#F3F0E8' : '#12161A',
-		place: light ? '#0270AE' : '#5CC2F2',
-		placeGlyph: light ? '#FFFFFF' : '#04263A',
+		place: light ? '#B4462B' : '#F2936F',
+		placeGlyph: light ? '#FFFFFF' : '#2A1007',
 		stay: light ? '#0F6B66' : '#5CC4BB',
 		stayGlyph: light ? '#FFFFFF' : '#0F1215',
 		eatery: light ? '#F4B740' : '#F6C35E',
 		eateryGlyph: light ? '#3D2A00' : '#2E2000',
 		ring: light ? '#FFFFFF' : '#0F1215',
 		eateryRing: light ? '#3D2A00' : '#0F1215',
-		cluster: light ? '#15171A' : '#F2EFE9',
-		clusterText: light ? '#FFFFFF' : '#15171A',
+		cluster: light ? '#1F2C3B' : '#F5EDE2',
+		clusterText: light ? '#FFFFFF' : '#16130F',
 		utility: light ? '#FFFFFF' : '#171B1F',
 		utilityGlyph: light ? '#4A4F57' : '#B9BCC2',
 		utilityRing: light ? '#8F887B' : '#6B7380',
@@ -187,7 +187,7 @@ export function mapColors(theme: MapTheme) {
 		halo: light ? '#F7F5F0' : '#0F1215',
 		ok: light ? '#2F7D4F' : '#7CC69A',
 		caution: light ? '#8A5A00' : '#E0B04A',
-		danger: light ? '#A8492E' : '#F08E6E',
+		danger: light ? '#A33A24' : '#F2936F',
 		unknown: light ? '#646973' : '#8D939B',
 		// lagoon-100 (lagoon-50 vanishes on the land colour) → alphonso → laterite.
 		heat: light

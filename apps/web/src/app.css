@@ -1,23 +1,23 @@
 @import 'tailwindcss';
 
-/* Tideline (DECISIONS T-1, Report 2 §3–§5), recoloured 2026-11-03: cool paper, basalt ink, one sky-blue action (still
-   named --kokum), lagoon for maps and information, alphonso for delight (fill only, never text). Depth from surfaces and soft shadows; red is
-   emergency only. contrast.test.ts reads these blocks, so a changed value is re-checked. */
+/* Postcard Coast (docs/REDESIGN_PLAN.md §2, owner 2026-12-02): warm paper, ink text, laterite for the one main
+   action (still named --kokum), lagoon sea for maps and information, alphonso mango for delight (fill only, never
+   text). Warm dark mode. Red is emergency only. contrast.test.ts reads these blocks, so a changed value is re-checked. */
 :root {
-	--bg: #f5f7fa;
+	--bg: #fbf6ef;
 	--surface: #ffffff;
-	--surface-2: #edf1f5;
-	--surface-3: #e3e8ee;
-	--border: #e1e6ec;
-	--border-strong: #7d8794;
-	--text: #15171a;
-	--text-2: #4a4f57;
-	--text-muted: #646973;
-	--kokum: #0270ae;
-	--kokum-hover: #015a8c;
-	--kokum-ink: #014f7a;
-	--kokum-50: #e6f4fc;
-	--kokum-100: #cce9f8;
+	--surface-2: #f4ece1;
+	--surface-3: #ebe0d1;
+	--border: #e8dccb;
+	--border-strong: #86786a;
+	--text: #1f2c3b;
+	--text-2: #435264;
+	--text-muted: #5c6876;
+	--kokum: #b4462b;
+	--kokum-hover: #963820;
+	--kokum-ink: #7a2c18;
+	--kokum-50: #fbe9e2;
+	--kokum-100: #f6d3c6;
 	--on-kokum: #ffffff;
 	--lagoon: #0f6b66;
 	--lagoon-ink: #0b4f4b;
@@ -26,16 +26,16 @@
 	--on-lagoon: #ffffff;
 	--alphonso: #f4b740;
 	--on-alphonso: #3d2a00;
-	--alphonso-50: #fdf3dc;
+	--alphonso-50: #fdf0d2;
 	--alphonso-ink: #3d2a00;
-	--laterite: #a8492e;
-	--laterite-50: #f8e8e2;
+	--laterite: #b4462b;
+	--laterite-50: #fbe9e2;
 	--ok: #2f7d4f;
 	--ok-50: #e5f2ea;
 	--caution: #8a5a00;
 	--caution-50: #fff1d6;
-	--danger: #a8492e; /* tide cut-off, closed, risky: laterite, not red */
-	--danger-50: #f8e8e2;
+	--danger: #a33a24; /* tide cut-off, closed, risky: laterite, not red */
+	--danger-50: #fbe9e2;
 	--emergency: #c8102e; /* EmergencyCard + QR emergency bar only */
 	--emergency-hover: #a90d27;
 	--sponsor: #646973;
@@ -44,14 +44,14 @@
 	--v3: #358a80;
 	--v4: #0f6b66;
 	--focus: #0f6b66;
-	--scrim: rgba(21, 23, 26, 0.48);
-	--glass: rgba(255, 255, 255, 0.78);
-	--glass-solid: rgba(255, 255, 255, 0.92); /* phones: no blur (T-57), so less see-through */
-	--e1: 0 1px 2px rgba(21, 23, 26, 0.04), 0 4px 12px rgba(21, 23, 26, 0.05);
-	--e2: 0 8px 28px rgba(21, 23, 26, 0.1);
-	--e3: 0 18px 48px rgba(21, 23, 26, 0.18);
-	--font-display: 'EB Garamond', Georgia, serif;
-	--font-body: 'Figtree', system-ui, sans-serif;
+	--scrim: rgba(31, 44, 59, 0.5);
+	--glass: rgba(251, 246, 239, 0.8);
+	--glass-solid: rgba(251, 246, 239, 0.94); /* phones: no blur (T-57), so less see-through */
+	--e1: 0 1px 2px rgba(31, 44, 59, 0.05), 0 4px 14px rgba(120, 72, 40, 0.06);
+	--e2: 0 10px 30px rgba(120, 72, 40, 0.12);
+	--e3: 0 20px 50px rgba(31, 44, 59, 0.2);
+	--font-display: 'Gloock', 'Tiro Devanagari Marathi', Georgia, serif;
+	--font-body: 'Instrument Sans', 'Anek Devanagari', system-ui, sans-serif;
 	/* Motion (hardening T1-01, brief section 4.1). Script-driven durations go through `dur()` in lib/motion.ts. */
 	--dur-instant: 80ms;
 	--dur-press: 120ms;
@@ -94,21 +94,21 @@
    (contrast.test.ts checks). */
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
-		--bg: #0f1215;
-		--surface: #171b1f;
-		--surface-2: #1f2429;
-		--surface-3: #262c32;
-		--border: #2a3036;
-		--border-strong: #6b7380;
-		--text: #f2efe9;
-		--text-2: #b9bcc2;
-		--text-muted: #8d939b;
-		--kokum: #5cc2f2;
-		--kokum-hover: #86d3f6;
-		--kokum-ink: #bfe7fb;
-		--kokum-50: #0e2a3a;
-		--kokum-100: #123547;
-		--on-kokum: #04263a;
+		--bg: #16130f;
+		--surface: #1f1b16;
+		--surface-2: #28231d;
+		--surface-3: #322b24;
+		--border: #3a332b;
+		--border-strong: #8a7f72;
+		--text: #f5ede2;
+		--text-2: #cbbfae;
+		--text-muted: #a3978a;
+		--kokum: #f2936f;
+		--kokum-hover: #f6ab8e;
+		--kokum-ink: #fbd3c2;
+		--kokum-50: #3a2119;
+		--kokum-100: #4a2a1f;
+		--on-kokum: #2a1007;
 		--lagoon: #5cc4bb;
 		--lagoon-ink: #a6e6dd;
 		--lagoon-50: #12302e;
@@ -118,14 +118,14 @@
 		--on-alphonso: #2e2000;
 		--alphonso-50: #3a2e12;
 		--alphonso-ink: #f6c35e;
-		--laterite: #f08e6e;
-		--laterite-50: #3a211b;
+		--laterite: #f2936f;
+		--laterite-50: #3a2119;
 		--ok: #7cc69a;
 		--ok-50: #16291e;
 		--caution: #e0b04a;
 		--caution-50: #352a12;
-		--danger: #f08e6e;
-		--danger-50: #3a211b;
+		--danger: #f2936f;
+		--danger-50: #3a2119;
 		--emergency: #d93036;
 		--emergency-hover: #c8102e;
 		--sponsor: #8d939b;
@@ -135,8 +135,8 @@
 		--v4: #a6e6dd;
 		--focus: #5cc4bb;
 		--scrim: rgba(0, 0, 0, 0.6);
-		--glass: rgba(23, 27, 31, 0.78);
-		--glass-solid: rgba(23, 27, 31, 0.92);
+		--glass: rgba(31, 27, 22, 0.8);
+		--glass-solid: rgba(31, 27, 22, 0.94);
 		--e1: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 		--e2: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.28);
 		--e3: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 16px 40px rgba(0, 0, 0, 0.4);
@@ -144,21 +144,21 @@
 	}
 }
 :root[data-theme='dark'] {
-	--bg: #0f1215;
-	--surface: #171b1f;
-	--surface-2: #1f2429;
-	--surface-3: #262c32;
-	--border: #2a3036;
-	--border-strong: #6b7380;
-	--text: #f2efe9;
-	--text-2: #b9bcc2;
-	--text-muted: #8d939b;
-	--kokum: #5cc2f2;
-	--kokum-hover: #86d3f6;
-	--kokum-ink: #bfe7fb;
-	--kokum-50: #0e2a3a;
-	--kokum-100: #123547;
-	--on-kokum: #04263a;
+	--bg: #16130f;
+	--surface: #1f1b16;
+	--surface-2: #28231d;
+	--surface-3: #322b24;
+	--border: #3a332b;
+	--border-strong: #8a7f72;
+	--text: #f5ede2;
+	--text-2: #cbbfae;
+	--text-muted: #a3978a;
+	--kokum: #f2936f;
+	--kokum-hover: #f6ab8e;
+	--kokum-ink: #fbd3c2;
+	--kokum-50: #3a2119;
+	--kokum-100: #4a2a1f;
+	--on-kokum: #2a1007;
 	--lagoon: #5cc4bb;
 	--lagoon-ink: #a6e6dd;
 	--lagoon-50: #12302e;
@@ -168,14 +168,14 @@
 	--on-alphonso: #2e2000;
 	--alphonso-50: #3a2e12;
 	--alphonso-ink: #f6c35e;
-	--laterite: #f08e6e;
-	--laterite-50: #3a211b;
+	--laterite: #f2936f;
+	--laterite-50: #3a2119;
 	--ok: #7cc69a;
 	--ok-50: #16291e;
 	--caution: #e0b04a;
 	--caution-50: #352a12;
-	--danger: #f08e6e;
-	--danger-50: #3a211b;
+	--danger: #f2936f;
+	--danger-50: #3a2119;
 	--emergency: #d93036;
 	--emergency-hover: #c8102e;
 	--sponsor: #8d939b;
@@ -185,8 +185,8 @@
 	--v4: #a6e6dd;
 	--focus: #5cc4bb;
 	--scrim: rgba(0, 0, 0, 0.6);
-	--glass: rgba(23, 27, 31, 0.78);
-	--glass-solid: rgba(23, 27, 31, 0.92);
+	--glass: rgba(31, 27, 22, 0.8);
+	--glass-solid: rgba(31, 27, 22, 0.94);
 	--e1: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 	--e2: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.28);
 	--e3: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 16px 40px rgba(0, 0, 0, 0.4);
@@ -198,37 +198,32 @@
 	letter-spacing: 0;
 }
 
-/* Fonts (T-58): EB Garamond 400 for display, Figtree variable 400–700 for text. Each is a Latin file + a
-   Devanagari file picked by unicode-range (P10-4). Neither has Devanagari, so both families' Devanagari half is
-   Anek Devanagari (the text file; T-17, T-23). Keep ranges in sync with scripts/subset-fonts.mjs and
-   src/lib/map/style.ts. */
+/* Fonts (redesign §2): the landing's faces everywhere. Gloock 400 for display, Instrument Sans 400–600 for text,
+   Tiro Devanagari Marathi for display Devanagari and Anek Devanagari for text Devanagari (≤ 4 WOFF2, FRONTEND §11).
+   Same files as lib/journal/journal.css, so landing ↔ app share the cache. */
 @font-face {
-	font-family: 'EB Garamond';
+	font-family: 'Gloock';
 	font-weight: 400;
 	font-display: swap;
-	src: url('/fonts/display-400-latin.woff2') format('woff2');
-	unicode-range:
-		U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DC, U+2010-2027, U+2030-203A, U+20B9,
-		U+2122, U+2212;
+	src: url('/fonts/journal-display-latin.woff2') format('woff2');
+	unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027, U+2030-203A, U+20B9, U+2190-2193, U+2212;
 }
 @font-face {
-	font-family: 'EB Garamond';
+	font-family: 'Tiro Devanagari Marathi';
 	font-weight: 400;
 	font-display: swap;
-	src: url('/fonts/text-var-deva.woff2') format('woff2');
+	src: url('/fonts/journal-deva.woff2') format('woff2');
 	unicode-range: U+0900-097F, U+1CD0-1CF9, U+200B-200D, U+25CC, U+A8E0-A8FF;
 }
 @font-face {
-	font-family: 'Figtree';
-	font-weight: 400 700;
+	font-family: 'Instrument Sans';
+	font-weight: 400 600;
 	font-display: swap;
-	src: url('/fonts/text-var-latin.woff2') format('woff2');
-	unicode-range:
-		U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DC, U+2010-2027, U+2030-203A, U+20B9,
-		U+2122, U+2212;
+	src: url('/fonts/journal-text-latin.woff2') format('woff2');
+	unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027, U+2030-203A, U+20B9, U+2190-2193, U+2212;
 }
 @font-face {
-	font-family: 'Figtree';
+	font-family: 'Anek Devanagari';
 	font-weight: 400 700;
 	font-display: swap;
 	src: url('/fonts/text-var-deva.woff2') format('woff2');
@@ -245,8 +240,8 @@
 	--breakpoint-sm: 640px;
 	--breakpoint-lg: 1024px;
 	--breakpoint-xl: 1280px;
-	--font-display: 'EB Garamond', Georgia, serif;
-	--font-body: 'Figtree', system-ui, sans-serif;
+	--font-display: 'Gloock', 'Tiro Devanagari Marathi', Georgia, serif;
+	--font-body: 'Instrument Sans', 'Anek Devanagari', system-ui, sans-serif;
 	/* Report 2 §5 --r-sm … --r-xl, lg/xl raised for curvier cards (2026-11-03); rounded-full stays for chips, avatars and icon buttons. */
 	--radius-sm: 12px;
 	--radius-md: 16px;
@@ -317,7 +312,7 @@
 }
 
 /* Type scale (Report 2 §4.2), phone → laptop. Body never < 16 px, secondary text never < 14 px; `label` is
-   for chips, badges and nav only. Display sizes are EB Garamond 400 at -3 % tracking (T-58); Devanagari gets no
+   for chips, badges and nav only. Display sizes are Gloock 400 at -3 % tracking (redesign §2); Devanagari gets no
    letter-spacing and taller lines (T-20). */
 @utility type-display-xl {
 	font: 400 34px/40px var(--font-display);
