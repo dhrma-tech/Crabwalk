@@ -26,15 +26,7 @@ const LISTING = {
 	dish: '/taste-konkan'
 } as const;
 /** Plan workspace sections (P11), in page order. */
-export const SECTIONS = [
-	'overview',
-	'places',
-	'itinerary',
-	'expenses',
-	'chat',
-	'notes',
-	'publish'
-] as const;
+export const SECTIONS = ['overview', 'places', 'itinerary', 'expenses', 'publish'] as const;
 
 const slug = z.string().regex(/^[a-z0-9-]{1,120}$/);
 export const driveStep = z.discriminatedUnion('action', [

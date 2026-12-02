@@ -25,7 +25,6 @@
 	import Outline, { type OutlineItem } from '#lib/components/plan/Outline.svelte';
 	import TripList, { asStop, type ListItem } from '#lib/components/plan/TripList.svelte';
 	import Expenses from '#lib/components/plan/Expenses.svelte';
-	import TripChat from '#lib/components/plan/TripChat.svelte';
 	import type { PlanStop } from '#lib/components/plan/PlanDays.svelte';
 	import { formatINR } from '#lib/format.ts';
 	import { tripSync, type Req } from '#lib/tripSync.svelte.ts';
@@ -46,7 +45,7 @@
 
 	// FRONTEND §7.9: day tabs → timeline → reorder → add stay/meal → budget → share / PDF / Google Maps.
 	// P11 workspace (docs/P11 Plan workspace.md §2–§3): laptops = outline · sections column · map; phones = map
-	// on top with the sections in a bottom sheet. Sections: overview, places to visit (lists), itinerary, expenses, notes. Sections fold; the outline unfolds and scrolls to one. Share,
+	// on top with the sections in a bottom sheet. Sections: overview, places to visit (lists), itinerary, expenses (chat and notes removed by the owner, 2026-12-02). Sections fold; the outline unfolds and scrolls to one. Share,
 	// vote link, PDF and each day's Google Maps links sit in a Share sheet.
 	let { data, form }: PageProps = $props();
 	let snap = $state<Snap>('half');
@@ -120,8 +119,6 @@
 		places: true,
 		itinerary: true,
 		expenses: true,
-		chat: true,
-		notes: true,
 		publish: true
 	});
 	const allOpen = $derived(Object.values(open).every(Boolean));
@@ -147,8 +144,6 @@
 			sub: true
 		})),
 		{ id: 'expenses', label: m.plan_expenses(), section: 'expenses' },
-		{ id: 'chat', label: m.plan_chat(), section: 'chat' },
-		{ id: 'notes', label: m.plan_notes(), section: 'notes' },
 		{ id: 'publish', label: m.plan_publish_title(), section: 'publish' }
 	]);
 	// Crabby switches sections the way the outline does (P12 drive).
@@ -274,26 +269,6 @@
 				return null;
 		}
 	}
-	// Notes save as you type (not reloaded: the field keeps what is being typed); each save is one undo step.
-	let notes = $derived(data.notes);
-	let savedNotes = $derived(data.notes);
-	let notesTimer: ReturnType<typeof setTimeout> | undefined;
-	function flushNotes() {
-		if (!notesTimer) return;
-		clearTimeout(notesTimer);
-		notesTimer = undefined;
-		const before = savedNotes;
-		const after = notes;
-		if (before === after) return;
-		savedNotes = after;
-		const set = (v: string) => () => {
-			notes = v;
-			savedNotes = v;
-		};
-		sync.send({ ...wreq({ op: 'notes.save', body: after }, false), apply: set(after) }, [
-			{ ...wreq({ op: 'notes.save', body: before }), apply: set(before) }
-		]);
-	}
 	// Ctrl/⌘+Z undo, Ctrl/⌘+Shift+Z or Ctrl+Y redo — not while typing in a field (the field's own undo wins).
 	function keys(e: KeyboardEvent) {
 		if (!editable || !(e.ctrlKey || e.metaKey) || e.altKey) return;
@@ -309,13 +284,11 @@
 	// page data, after our own queued edits land. Deletes can't be filtered by trip, so a delete counts when its
 	// id is one we show. Spend shares change only with their spend, so trip_expenses covers them (Realtime also
 	// refuses a filtered binding on the shares table).
-	let chatTick = $state(0);
 	const LIVE = [
 		'trip_stops',
 		'trip_members',
 		'trip_lists',
 		'trip_list_items',
-		'trip_notes',
 		'trip_expenses'
 	] as const;
 	const shown = $derived(
@@ -337,7 +310,6 @@
 		let waiting = false;
 		const apply = () => {
 			if (held) return void (waiting = true);
-			flushNotes();
 			sync.refresh();
 		};
 		const changed = () => {
@@ -370,14 +342,6 @@
 				if (old.id && shown.has(old.id)) changed();
 			});
 		}
-		// The group chat (P12) refreshes on its own, never the whole workspace.
-		for (const table of ['trip_messages', 'trip_poll_votes'] as const)
-			for (const event of ['INSERT', 'UPDATE'] as const)
-				ch.on(
-					'postgres_changes',
-					{ event, schema: 'public', table, filter: `trip_id=eq.${id}` },
-					() => chatTick++
-				);
 		// Join as the signed-in tripmate. The auth cookies are httpOnly (SEC-10): the token comes from the server and
 		// is renewed every 50 minutes (access tokens last an hour).
 		const token = () =>
@@ -739,30 +703,6 @@
 
 			<WorkspaceSection id="expenses" title={m.plan_expenses()} bind:open={open.expenses}>
 				<Expenses tripmates={data.tripmates} spends={data.spends} {editable} onop={op} />
-			</WorkspaceSection>
-
-			<!-- P12 step G: the trip's group chat (tripmates, polls, Crabby); replaces the old vote link. -->
-			<WorkspaceSection id="chat" title={m.plan_chat()} bind:open={open.chat}>
-				<TripChat tripId={data.trip.id} {editable} tick={chatTick} />
-			</WorkspaceSection>
-
-			<WorkspaceSection id="notes" title={m.plan_notes()} bind:open={open.notes}>
-				<label class="flex flex-col gap-1.5 type-small text-text-2">
-					{m.plan_notes_label()}
-					<textarea
-						rows="6"
-						maxlength="20000"
-						placeholder={m.plan_notes_hint()}
-						readonly={!editable}
-						class="field min-h-36 p-3 type-body text-text"
-						value={notes}
-						oninput={(e) => {
-							notes = e.currentTarget.value;
-							clearTimeout(notesTimer);
-							notesTimer = setTimeout(flushNotes, 800);
-						}}
-						onblur={flushNotes}></textarea>
-				</label>
 			</WorkspaceSection>
 
 			<WorkspaceSection id="publish" title={m.plan_publish_title()} bind:open={open.publish}>

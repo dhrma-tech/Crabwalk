@@ -177,20 +177,18 @@ test('lists: add a place → drag into Day 2 → it shows on the map; move to da
 		page.getByTestId('plan-day').first().getByTestId('plan-stop').filter({ hasText: name })
 	).toBeVisible();
 
-	// Checklist item + trip notes survive a reload.
+	// Checklist item survives a reload (the Notes section was removed, owner 2026-12-02).
 	await list.getByPlaceholder('Note or checklist item').fill('Carry cash for the ferry');
 	await list.getByRole('button', { name: 'Add to checklist' }).click();
 	const check = page.getByRole('checkbox', { name: 'Done: Carry cash for the ferry' });
 	await check.check();
-	await page.getByLabel('Trip notes').fill('Ferry leaves at 7');
-	await page.getByLabel('Trip notes').blur();
 	await expect(page.getByText('Updating times…')).toHaveCount(0); // save queue drained
 	await page.waitForLoadState('networkidle');
 	await page.reload();
 	await expect(
 		page.getByRole('checkbox', { name: 'Done: Carry cash for the ferry' })
 	).toBeChecked();
-	await expect(page.getByLabel('Trip notes')).toHaveValue('Ferry leaves at 7');
+	await expect(page.getByLabel('Trip notes')).toHaveCount(0);
 });
 
 test('expenses: name-only tripmates, equal and custom splits, settle list, estimate vs actual', async () => {

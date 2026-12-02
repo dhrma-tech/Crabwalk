@@ -435,11 +435,13 @@
 				{/if}
 			</button>
 		</form>
-		<p class="px-6 pt-2 pb-3 text-center type-label text-text-2">
-			{#if crabby.remaining != null}<span class="tabular-nums"
-					>{m.crabby_remaining({ n: crabby.remaining })} ·
-				</span>{/if}{m.crabby_disclaimer()}
-		</p>
+		{#if crabby.remaining != null}
+			<p class="px-6 pt-2 pb-3 text-center type-label text-text-2 tabular-nums">
+				{m.crabby_remaining({ n: crabby.remaining })}
+			</p>
+		{:else}
+			<div class="pb-3"></div>
+		{/if}
 	{/if}
 </div>
 

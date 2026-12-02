@@ -287,7 +287,8 @@ test("F: Crabby at the spot — QR link, place facts + today's trip; signed-out 
 	await anon.context().close();
 });
 
-test('G: group chat — live messages, @Crabby with a poll, proactive within the cap, editor applies a card', async ({
+// Group chat removed from the trip workspace (owner, 2026-12-02); the API stays, the UI is gone.
+test.skip('G: group chat — live messages, @Crabby with a poll, proactive within the cap, editor applies a card', async ({
 	browser
 }) => {
 	const token = `p12g${run}`;

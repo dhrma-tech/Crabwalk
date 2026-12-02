@@ -28,7 +28,6 @@ const SECTION_NAME: Record<string, () => string> = {
 	places: m.plan_places,
 	itinerary: m.plan_itinerary,
 	expenses: m.plan_expenses,
-	notes: m.plan_notes,
 	publish: m.plan_publish_title
 };
 /** Status line for a step ("Crabby: opening Stays"). */
