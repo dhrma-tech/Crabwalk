@@ -10,7 +10,7 @@
 	import Carousel from '#lib/components/Carousel.svelte';
 	import StatusBadge from '#lib/components/StatusBadge.svelte';
 	import EmptyState from '#lib/components/EmptyState.svelte';
-	import CoastBand from '#lib/components/CoastBand.svelte';
+	import SkyHero from '#lib/components/SkyHero.svelte';
 	import Illustration from '#lib/components/Illustration.svelte';
 	import Button from '#lib/components/Button.svelte';
 	import SearchBox from '#lib/components/SearchBox.svelte';
@@ -95,12 +95,8 @@
 	<div class="flex flex-col gap-10 lg:gap-14">
 		{#if !data.category}
 			<div class="grid gap-8 lg:grid-cols-12">
-				<div class="flex flex-col gap-5 lg:col-span-7 lg:justify-center">
-					<div class="relative isolate">
-						<CoastBand />
-						<p class="type-display-xl">{m.discover_heading()}</p>
-					</div>
-					<SearchBox id="search" />
+				<div class="flex min-w-0 flex-col gap-5 lg:col-span-7 lg:justify-center">
+					<SkyHero heading={m.discover_heading()}><SearchBox id="search" /></SkyHero>
 					<!-- T1-10 (UX-01): one tap from the hero to stays of a kind; links to the existing stays filter. -->
 					<nav aria-labelledby="vibes-title" class="flex flex-col gap-1" data-testid="vibe-row">
 						<h2 id="vibes-title" class="type-label text-text-2">{m.discover_vibes()}</h2>
@@ -146,18 +142,21 @@
 				{m.discover_categories()}
 			</h2>
 			<ul
-				class="scroll-row -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:px-0"
+				class="scroll-row -mx-5 flex gap-3 overflow-x-auto px-5 pt-1 pb-2 lg:mx-0 lg:px-0"
 				data-clip-check
 			>
 				{#each Object.keys(categoryIcons) as c (c)}
 					{@const on = data.category === c}
 					<li class="shrink-0">
+						<!-- Redesign §4.2: each category a photo postcard with an ink frame and print shadow. -->
 						<a
 							href={resolve(`/discover?category=${c}`)}
 							aria-current={on ? 'page' : undefined}
 							class={[
-								'relative isolate flex h-22 min-w-22 flex-col items-center justify-center gap-2 overflow-hidden rounded-md px-2 type-label text-white no-underline outline-white -outline-offset-2 hover:outline-1',
-								on && 'outline-2'
+								'group/cat relative isolate flex h-36 w-28 flex-col justify-between overflow-hidden rounded-2xl border-[1.5px] p-2.5 text-white no-underline transition-transform duration-(--dur-state) ease-(--ease-spring) hover:-translate-y-1 hover:-rotate-1 lg:h-40 lg:w-32',
+								on
+									? 'border-kokum shadow-[3px_3px_0_var(--kokum)]'
+									: 'border-(--print-ink) shadow-[3px_3px_0_var(--print-ink)]'
 							]}
 							><img
 								src="/categories/{c}.webp"
@@ -165,11 +164,13 @@
 								width="240"
 								height="240"
 								decoding="async"
-								class="absolute inset-0 -z-10 size-full object-cover"
-							/><span class="absolute inset-0 -z-10 bg-scrim"></span><CategoryIcon
-								category={c as Category}
-								size={24}
-							/>{msg(`cat_${c}`)}</a
+								class="absolute inset-0 -z-10 size-full object-cover transition-transform duration-500 ease-brand group-hover/cat:scale-110"
+							/><span
+								class="absolute inset-0 -z-10 bg-linear-to-t from-black/70 via-black/10 to-transparent"
+							></span><span
+								class="flex size-8 items-center justify-center rounded-full bg-white/90 text-[#1f2c3b]"
+								><CategoryIcon category={c as Category} size={18} /></span
+							><span class="font-display text-lg leading-tight">{msg(`cat_${c}`)}</span></a
 						>
 					</li>
 				{/each}
@@ -284,7 +285,7 @@
 			{/if}
 
 			{#if full(data.stays.length)}
-				<section aria-labelledby="stays-title" class="flex flex-col gap-3">
+				<section aria-labelledby="stays-title" class="panel flex flex-col gap-3 bg-alphonso-50">
 					<div class="flex items-baseline justify-between gap-4">
 						<h2 id="stays-title" class="type-h2">{m.stays_title()}</h2>
 						{@render seeAll(resolve('/stays'), m.see_all())}
@@ -309,7 +310,10 @@
 			{/if}
 
 			{#if full(data.eateries.length)}
-				<section aria-labelledby="food-title" class="flex scroll-scope flex-col gap-3">
+				<section
+					aria-labelledby="food-title"
+					class="panel flex scroll-scope flex-col gap-3 bg-lagoon-50"
+				>
 					<div class="flex items-baseline justify-between gap-4">
 						<h2 id="food-title" class="type-h2">{m.food_title()}</h2>
 						{@render seeAll(resolve('/food'), m.see_all())}
@@ -394,7 +398,10 @@
 			{/if}
 
 			{#if full(data.itineraries.length)}
-				<section aria-labelledby="itin-title" class="flex scroll-scope flex-col gap-3">
+				<section
+					aria-labelledby="itin-title"
+					class="panel flex scroll-scope flex-col gap-3 bg-laterite-50"
+				>
 					<div class="flex items-baseline justify-between gap-4">
 						<h2 id="itin-title" class="type-h2">{m.itin_title()}</h2>
 						{@render seeAll(resolve('/itineraries'), m.itin_all())}
@@ -404,7 +411,10 @@
 			{/if}
 
 			{#if full(data.dishes.length)}
-				<section aria-labelledby="taste-title" class="flex scroll-scope flex-col gap-3">
+				<section
+					aria-labelledby="taste-title"
+					class="panel flex scroll-scope flex-col gap-3 bg-alphonso-50"
+				>
 					<div class="flex items-baseline justify-between gap-4">
 						<h2 id="taste-title" class="type-h2">{m.discover_taste()}</h2>
 						{@render seeAll(resolve('/taste-konkan'), m.see_all())}
@@ -481,3 +491,11 @@
 		{/if}
 	</div>
 </Page>
+
+<style>
+	/* Redesign §4.2: rails sit on colour panels; rails inside still bleed to the panel edge (-mx-5 = p-5). */
+	.panel {
+		border-radius: 28px;
+		padding: 20px;
+	}
+</style>
